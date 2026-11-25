@@ -3,6 +3,8 @@
 #show: professional-development.with(
   titel: "Memo 2 - Technische Stage",
   documenttype: "Opdrachtbeschrijving",
+  toon-header: false,
+  titelruimte: 1mm,
   opleiding: "Technische Natuurkunde",
   studiejaar: "2026-2027",
 )
@@ -53,7 +55,7 @@ Maak een duidelijke schematische weergave van jouw experiment of opstelling. Beh
 Zorg dat figuren duidelijk en overzichtelijk zijn en ondersteunend zijn voor de resultaten. Behandel minimaal:
 
 - Professioneel opgemaakte figuren met correcte nummering, labels en onderschriften;
-- Een juiste selctie gemaakt van relevante en beknopte figuren, zonder overbodige data;
+- Een juiste selectie gemaakt van relevante en beknopte figuren, zonder overbodige data;
 - Figuren en onderschriften ondersteunen de interpretatie van resultaten volledig;
 - Onderschrift + figuur zijn zelfstandig leesbaar, ieder element wordt uitgelegd.
 

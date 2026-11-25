@@ -1,0 +1,4 @@
+# Al het wiskundemateriaal blijft uitsluitend lokaal, ook toekomstige bestanden.
+*
+# Alleen deze beschermingsregel mag in versiebeheer.
+!.gitignore

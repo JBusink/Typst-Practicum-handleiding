@@ -1,0 +1,117 @@
+[
+  {
+    "titel": "1. Introductie",
+    "criteria": [
+      [
+        "1.1 Context en toepassing",
+        "Onderzoeksveld en toepassing helder beschreven en overtuigend verbonden.",
+        "Onderzoeksveld en toepassing grotendeels duidelijk beschreven.",
+        "Context of toepassing ontbreekt of blijft onduidelijk."
+      ],
+      [
+        "1.2 Werkingsprincipe",
+        "Werkingsprincipe correct en helder uitgelegd voor een medestudent.",
+        "Belangrijkste werking begrijpelijk; enkele details of toelichting ontbreken.",
+        "Werkingsprincipe onduidelijk, onvolledig of wezenlijk onjuist."
+      ],
+      [
+        "1.3 Opbrengst en uitdagingen",
+        "Duidelijk wat de technologie oplevert, welke problemen zij oplost en welke uitdagingen resteren.",
+        "Opbrengst en belangrijkste ontwikkelingen of uitdagingen herkenbaar toegelicht.",
+        "Opbrengst, ontwikkelingen of belangrijke uitdagingen ontbreken."
+      ]
+    ]
+  },
+  {
+    "titel": "2. Doel",
+    "criteria": [
+      [
+        "2.1 Stagedoel",
+        "Concreet geformuleerd wat aan het einde van de stage bereikt moet zijn.",
+        "Beoogde opbrengst van de stage is herkenbaar beschreven.",
+        "Stagedoel of beoogde opbrengst blijft onduidelijk."
+      ],
+      [
+        "2.2 Afbakening",
+        "Doel scherp afgebakend; eventuele subdoelen sluiten logisch aan.",
+        "Afbakening voldoende herkenbaar, met enkele open punten.",
+        "Doel te breed of afbakening ontbreekt."
+      ],
+      [
+        "2.3 Rol van de student",
+        "Eigen rol en bijdrage helder onderscheiden van het bredere project.",
+        "Eigen rol en bijdrage grotendeels duidelijk beschreven.",
+        "Eigen rol of bijdrage ontbreekt of blijft onduidelijk."
+      ]
+    ]
+  },
+  {
+    "titel": "3. Planning, overdracht en labjournaal",
+    "criteria": [
+      [
+        "3.1 Planning en volledigheid",
+        "Activiteiten, volgorde en tijdsduur helder; nog uit te zoeken stappen expliciet benoemd.",
+        "Planning grotendeels duidelijk; enkele stappen of tijdsinschattingen beperkt uitgewerkt.",
+        "Planning onduidelijk of essentiële stappen ontbreken."
+      ],
+      [
+        "3.2 Data-, werkbeheer en overdracht",
+        "Opslag, versiebeheer en overdracht concreet uitgewerkt; werk blijft bruikbaar voor de vakgroep.",
+        "Opslag en overdracht beschreven; structuur of versiebeheer beperkt uitgewerkt.",
+        "Data- en werkbeheer of overdracht ontbreken of zijn onbruikbaar."
+      ],
+      [
+        "3.3 Labjournaal en reproduceerbaarheid",
+        "Meetcondities, parameters en resultaten worden vastgelegd en gekoppeld aan de dataopslag.",
+        "Gebruik van het labjournaal beschreven; koppeling met data of meetdetails kan beter.",
+        "Labjournaal ontbreekt of experimentele handelingen zijn niet navolgbaar."
+      ]
+    ]
+  },
+  {
+    "titel": "4. Opstelling en eerste resultaten",
+    "criteria": [
+      [
+        "4.1 Schets en meetprincipe",
+        "Schets maakt de opstelling en het meetprincipe volledig en correct begrijpelijk.",
+        "Opstelling en meetprincipe grotendeels herkenbaar in de schets.",
+        "Schets ontbreekt of essentiële onderdelen en werking blijven onduidelijk."
+      ],
+      [
+        "4.2 Beschrijving en selectie",
+        "Tekst beschrijft apparatuur en werkwijze volledig, reproduceerbaar en zonder onnodige details.",
+        "Beschrijving grotendeels duidelijk; enkele details of toelichting ontbreken.",
+        "Essentiële informatie ontbreekt of onnodige details belemmeren het begrip."
+      ],
+      [
+        "4.3 Eerste resultaten",
+        "Eerste observaties, tests of kalibraties correct weergegeven en helder verbonden met de opstelling.",
+        "Eerste resultaten grotendeels duidelijk en passend bij de opstelling.",
+        "Eerste resultaten of tests ontbreken, zijn onduidelijk of passen niet bij de opstelling."
+      ]
+    ]
+  },
+  {
+    "titel": "5. Algemene criteria",
+    "criteria": [
+      [
+        "5.1 Lengte en inlevering",
+        "Binnen de afgesproken termijn ingeleverd; bondig en maximaal 4 A4.",
+        "Op tijd ingeleverd en maximaal 4 A4; tekst kan beknopter.",
+        "Te laat ingeleverd of langer dan 4 A4."
+      ],
+      [
+        "5.2 Taal en lay-out",
+        "Correcte taal en verzorgde, consistente lay-out ondersteunen de leesbaarheid.",
+        "Tekst en lay-out leesbaar, met kleine fouten of inconsistenties.",
+        "Taalfouten of onoverzichtelijke lay-out belemmeren het begrip."
+      ],
+      [
+        "5.3 Bronnen en eigen werk",
+        "Bronnen zorgvuldig vermeld; eigen werk herkenbaar; eventueel AI-gebruik met prompts verantwoord.",
+        "Bronnen en eventueel AI-gebruik herkenbaar verantwoord, met kleine onvolkomenheden.",
+        "Bronnen of verantwoording van AI-gebruik ontbreken; overgenomen werk niet herkenbaar."
+      ]
+    ]
+  }
+]

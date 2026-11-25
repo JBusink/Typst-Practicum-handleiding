@@ -841,336 +841,170 @@ De kritische versterking hangt af van zowel de mechanische eigenschappen van de 
 
 
 == PID-regeling en integral windup
-Voor meer informatie over Laplace-transformaties, zie Brightspace.
-
-=== De PID-regelaar in het Laplacedomein
 
-We definiëren de regelafwijking als het verschil tussen de gewenste hoek $r(t)$ en de gemeten hoek $theta(t)$:
+*Integral windup* ontstaat wanneer de integrator fout blijft optellen terwijl de actuator de gevraagde aansturing niet kan uitvoeren. De opgebouwde I-bijdrage kan dan groter worden dan nodig is. Ook als de fout later klein of nul wordt, is die bijdrage niet direct verdwenen. Dit kan de terugkeer naar het setpoint vertragen en overshoot veroorzaken.
 
-#math.equation(block: true, numbering: "(1)", $ e(t) = r(t) - theta(t) $)
+We leiden dit hieronder af met Laplace. Eerst beschrijven we de lineaire integrator; daarna voegen we de uitgangsbegrenzing toe. Voor de regels van de Laplacetransformatie, zie Brightspace.
 
-Voor de volgende afleiding gebruiken we een ideaal continu PID-model met D op de regelfout, zonder motorvertraging of uitgangsbegrenzing. De Arduino gebruikt D op de gemeten hoek. Bij een constant setpoint zijn deze D-termen gelijk; bij een setpointverandering verschillen ze. Het ideale model berekent de gewenste motoraansturing uit drie bijdragen:
+=== De integrator onthoudt de fout
 
-#math.equation(
-  block: true,
-  numbering: "(1)",
-  $
-    u_"PID"(t) = u_0
-    + K_p e(t)
-    + K_i integral_0^t e(tau) dif tau
-    + K_d dot(e)(t)
-  $,
-)
+De regelfout is $e(t) = r(t) - theta(t)$. We schrijven de I-bijdrage direct in PWM-telwaarden als $i(t)$:
 
-Hierin is $u_0$ de PWM-waarde die nodig is om de pendulum in de gewenste evenwichtspositie te houden.
-
-We beschouwen vanaf nu afwijkingen ten opzichte van dit evenwicht. Hiervoor definiëren we:
-
-$ delta u_"PID"(t) = u_"PID"(t) - u_0 $
-
-De PID-vergelijking wordt dan:
+#math.equation(block: true, numbering: "(1)", $ i(t) = i_0 + K_i integral_0^t e(tau) dif tau, quad dot(i)(t) = K_i e(t). $)
 
-#math.equation(
-  block: true,
-  numbering: "(1)",
-  $
-    delta u_"PID"(t)
-    = K_p e(t)
-    + K_i integral_0^t e(tau) dif tau
-    + K_d dot(e)(t)
-  $,
-)
-
-We passen de Laplacetransformatie toe. Bij nulbeginvoorwaarden voor de integrator en de regelafwijking geldt:
-
-#math.equation(
-  block: true,
-  numbering: "(1)",
-  $
-    Delta U_"PID"(s)
-    = K_p E(s) + K_i/s E(s) + K_d s E(s)
-  $,
-)
-
-We halen $E(s)$ buiten haakjes:
-
-#math.equation(
-  block: true,
-  numbering: "(1)",
-  $
-    Delta U_"PID"(s)
-    = (K_p + K_i/s + K_d s) E(s)
-  $,
-)
-
-De overdrachtsfunctie van de PID-regelaar is dus:
-
-#math.equation(
-  block: true,
-  numbering: "(1)",
-  $
-    eqbox(
-      G_c(s) = (Delta U_"PID"(s))/(E(s))
-      = K_p + K_i/s + K_d s
-    )
-  $,
-)
-
-De drie bijdragen hebben elk een andere afhankelijkheid van $s$:
-
-- De P-term heeft een constante versterking $K_p$.
-- De I-term introduceert een factor $1/s$.
-- De D-term introduceert een factor $s$.
-
-De factor $1/s$ is bijzonder belangrijk. Deze komt overeen met integratie in het tijdsdomein en introduceert een pool bij $s = 0$ in de regelaar.
-
-=== Overdrachtsfunctie van de aeropendulum
-
-We beschouwen kleine afwijkingen $epsilon(t)$ rond een evenwichtshoek $theta_0$.
-
-De gelineariseerde bewegingsvergelijking is:
-
-#math.equation(
-  block: true,
-  numbering: "(1)",
-  $
-    J dot.double(epsilon) + b dot(epsilon)
-    + B epsilon = q(t)
-  $,
-)
-
-met:
-
-$ B = m g l cos(theta_0) $
-
-en $q(t)$ de afwijking van het motorkoppel ten opzichte van het evenwicht.
+Hierin is $i_0 = i(0)$ de al aanwezige I-bijdrage. Een positieve fout laat $i$ toenemen, een negatieve fout laat $i$ afnemen. Bij nul fout blijft $i$ gelijk: de integrator wordt niet vanzelf gereset.
 
-Met de lokale benadering $q(t) = A delta u(t)$, waarbij $A = l_T k_u$, volgt:
+Noem de Laplacetransformaties van $e(t)$ en $i(t)$ respectievelijk $E(s)$ en $I(s)$. De transformatieregel voor een afgeleide geeft:
 
-#math.equation(
-  block: true,
-  numbering: "(1)",
-  $
-    J dot.double(epsilon) + b dot(epsilon)
-    + B epsilon = A delta u(t)
-  $,
-)
+#math.equation(block: true, numbering: "(1)", $ s I(s) - i_0 = K_i E(s). $)
 
-Na Laplacetransformatie:
+Dus:
 
-#math.equation(
-  block: true,
-  numbering: "(1)",
-  $
-    (J s^2 + b s + B) Epsilon(s)
-    = A Delta U(s)
-  $,
-)
+#math.equation(block: true, numbering: "(1)", $ eqbox(I(s) = K_i/s E(s) + i_0/s). $)
 
-De overdrachtsfunctie van de pendulum, van PWM-afwijking naar hoekafwijking, is:
+De factor $K_i/s$ is de overdrachtsfunctie van de integrator bij nulbeginvoorwaarde. De term $i_0/s$ beschrijft het geheugen waarmee een nieuw tijdsinterval begint. Juist die beginvoorwaarde is belangrijk wanneer we na een periode van begrenzing verder rekenen.
 
-#math.equation(
-  block: true,
-  numbering: "(1)",
-  $
-    eqbox(
-      G_p(s) = Epsilon(s)/(Delta U(s))
-      = A/(J s^2 + b s + B)
-    )
-  $,
-)
+=== Van een constante fout naar een groeiende I-bijdrage
 
-=== Gesloten overdrachtsfunctie met PID
+Neem gedurende een interval een constante positieve fout $e(t)=e_0$ aan. Dan is $E(s)=e_0/s$. Invullen levert:
 
-Voor negatieve eenheidsterugkoppeling geldt:
+#math.equation(block: true, numbering: "(1)", $ I(s) = (K_i e_0)/s^2 + i_0/s. $)
 
-#math.equation(block: true, numbering: "(1)", $ T(s) = (G_c(s) G_p(s))/(1 + G_c(s) G_p(s)) $)
+Met de transformatieparen $1/s arrow.l.r 1$ en $1/s^2 arrow.l.r t$ vinden we:
 
-We vullen de overdrachtsfuncties in:
+#math.equation(block: true, numbering: "(1)", $ eqbox(i(t) = i_0 + K_i e_0 t). $)
 
-#math.equation(
-  block: true,
-  numbering: "(1)",
-  $
-    T(s) =
-    (A (K_p + K_i/s + K_d s))/
-    (J s^2 + b s + B
-    + A (K_p + K_i/s + K_d s))
-  $,
-)
+Een constante fout veroorzaakt dus een *lineair groeiende* I-bijdrage. De groeisnelheid is $K_i e_0$, in PWM-telwaarden per seconde. In de notebook gebruiken we graden; $K_i$ heeft daar de eenheid PWM-telwaarden per graad per seconde.
 
-Door teller en noemer met $s$ te vermenigvuldigen vinden we:
+Dit is op zichzelf gewenst gedrag: de I-term bouwt de aansturing op die nodig is om een blijvende fout weg te werken. Het wordt windup wanneer die opbouw doorgaat terwijl de actuator de gevraagde correctie niet kan volgen en de bijdrage daardoor te groot wordt.
 
-#math.equation(
-  block: true,
-  numbering: "(1)",
-  $
-    eqbox(
-      T(s) =
-      (A (K_d s^2 + K_p s + K_i))/
-      (J s^3 + (b + A K_d) s^2
-      + (B + A K_p) s + A K_i)
-    )
-  $,
-)
+#pagebreak(weak: true)
 
-De karakteristieke vergelijking van het ideale gesloten PID-systeem is:
+=== Waarom nul fout de integrator niet leegt
 
-#math.equation(
-  block: true,
-  numbering: "(1)",
-  $
-    J s^3 + (b + A K_d) s^2
-    + (B + A K_p) s + A K_i = 0
-  $,
-)
+Neem eerst een fout die alleen tussen $t=0$ en $t=T$ gelijk is aan $e_0$ en daarna nul wordt. Dit is het verschil van twee stappen. Bij $i_0=0$ geldt:
 
-Voor de gebruikte D-term op de gemeten hoek verandert de teller van $T(s)$ in $A (K_p s + K_i)$; de noemer en dus de onderstaande stabiliteitsvoorwaarde blijven gelijk binnen dit vereenvoudigde model.
+#math.equation(block: true, numbering: "(1)", $ E(s) = e_0/s (1 - e^(-T s)), quad I(s) = (K_i e_0)/s^2 (1 - e^(-T s)). $)
 
-Bij $K_i > 0$ verhoogt de integrerende term de orde van het gesloten systeem van twee naar drie. Bij $K_i = 0$ valt de gemeenschappelijke factor $s$ weg en geldt de tweedeorde-beschrijving.
+De inverse Laplacetransformatie is het verschil van twee hellingen:
 
-Voor positieve coëfficiënten volgt uit het Routh-Hurwitz-criterium dat asymptotische stabiliteit vereist:
+#math.equation(block: true, numbering: "(1)", $ i(t) = K_i e_0 (t - (t-T) H(t-T)). $)
 
-#math.equation(block: true, numbering: "(1)", $ (b + A K_d)(B + A K_p) > J A K_i $)
+Hierin is $H(t-T)$ nul voor $t<T$ en een voor $t>T$. Voor $t >= T$ volgt dus:
 
-Daarnaast moeten de coëfficiënten van de karakteristieke vergelijking positief zijn. Dit resultaat geldt voor het ideale lineaire model, waarin de gewenste PWM-correctie onmiddellijk wordt uitgevoerd.
+#math.equation(block: true, numbering: "(1)", $ eqbox(i(t) = K_i e_0 T). $)
 
-=== De integrator als dynamische toestand
+De fout is verdwenen, maar de *oppervlakte onder de eerdere foutcurve blijft opgeslagen*. Alleen een negatieve fout of een extra ingreep in de integrator kan deze bijdrage weer verlagen. Een niet-nul I-bijdrage is overigens normaal: er is motorvermogen nodig om de arm op hoogte te houden. Het probleem is een bijdrage die groter is dan daarvoor nodig is.
 
-Om integral windup te begrijpen, moeten we expliciet kijken naar de interne toestand van de integrator.
+=== Windup bij een maximale PWM
 
-We definiëren de integrale actie:
+Maak onderscheid tussen de *gevraagde* uitgang $v(t)$ en de *toegepaste* PWM $u(t)$. Voor D op de gemeten hoek, zoals in de sketch, schrijven we:
 
-#math.equation(block: true, numbering: "(1)", $ z(t) = integral_0^t e(tau) dif tau $)
+#math.equation(block: true, numbering: "(1)", $ v(t) = K_p e(t) + i(t) - K_d dot(theta)(t). $)
 
-Hieruit volgt:
+Een uitgangsbegrenzing geeft:
 
-#math.equation(block: true, numbering: "(1)", $ eqbox(dot(z)(t) = e(t)) $)
+#math.equation(block: true, numbering: "(1)", $ u(t) = min(u_"max", max(0, v(t))). $)
 
-De PID-regelaar kan nu worden geschreven als:
+Zolang $v > u_"max"$ is de toegepaste uitgang constant: $u=u_"max"$. Als de fout positief blijft, groeit de ideale integrator toch door. De regelaar vraagt dan steeds meer PWM, zonder dat de motor meer krijgt. Dit noemen we *verzadiging met integral windup*.
 
-#math.equation(
-  block: true,
-  numbering: "(1)",
-  $
-    delta u_"PID"(t)
-    = K_p e(t) + K_i z(t) + K_d dot(e)(t)
-  $,
-)
+Om dit afzonderlijk te bekijken, nemen we tijdens zo'n interval een constante fout en constante overige regelbijdragen $C$ aan. Kies het begin van dit interval als $t=0$. Dan geldt:
 
-De grootheid $z(t)$ is een interne toestand van de regelaar. Deze toestand bevat de opgetelde regelafwijking uit het verleden.
+#math.equation(block: true, numbering: "(1)", $ V(s) = (C+i_0)/s + (K_i e_0)/s^2, quad U(s) = u_"max"/s. $)
 
-Wanneer de regelafwijking gedurende een tijdsinterval positief blijft, neemt $z(t)$ toe. Wanneer de regelafwijking negatief is, neemt $z(t)$ af.
+Voor het verschil $w(t)=v(t)-u(t)$ vinden we:
 
-=== Begrenzing van de PWM-verandersnelheid
+#math.equation(block: true, numbering: "(1)", $ W(s) = (C+i_0-u_"max")/s + (K_i e_0)/s^2. $)
 
-In de werkelijke regeling kan de gevraagde PWM-waarde niet altijd onmiddellijk worden uitgevoerd.
+Dus $w(t)=C+i_0-u_"max"+K_i e_0 t$: de niet-uitgevoerde aansturing groeit zolang deze aannames gelden. Een grotere I-bijdrage helpt de actuator tijdens verzadiging niet, maar moet later wel weer worden afgebouwd.
 
-We beschouwen een ingeschakelde begrenzer waarbij de PWM per tijdstap maximaal $Delta u_"max" > 0$ mag toenemen. Hierbij is $u_("PID",k)$ al begrensd tot het toegestane PWM-bereik; afronding naar gehele telwaarden laten we buiten beschouwing:
+*Grens van de Laplace-aanpak.* Verzadiging is niet-lineair en heeft geen vaste overdrachtsfunctie $U(s)/V(s)$. We gebruiken Laplace hier voor de integrator en voor een afzonderlijk interval waarvan het begrenzingsgedrag bekend is. We beschrijven daarmee niet de volledige begrensde regelkring als een lineair systeem.
 
-#math.equation(block: true, numbering: "(1)", $ eqbox(u_k = min(u_("PID",k), u_(k-1) + Delta u_"max")) $)
+#pagebreak(weak: true)
 
-De maximale PWM-toename per seconde is:
+=== Rekenvoorbeeld: opbouwen, vasthouden en afbouwen
 
-#math.equation(block: true, numbering: "(1)", $ R_u = (Delta u_"max")/(Delta t) $)
+Neem $K_i=2$, $i_0=0$ en gedurende vier seconden een fout van 10 graden. De I-bijdrage groeit dan met 20 PWM-telwaarden per seconde tot $i(4)=80$. Als de fout vervolgens nul wordt, blijft deze bijdrage 80.
 
-De begrenzer zorgt ervoor dat de toegepaste PWM $u(t)$ kan achterlopen op de gewenste PWM $u_"PID"(t)$.
+Stel ter illustratie de overige bijdrage constant op $C=40$ en de maximale uitgang op $u_"max"=60$. De gevraagde uitgang is dan $40+80=120$, terwijl slechts 60 wordt toegepast. Deze getallen zijn een rekenvoorbeeld, geen aanbevolen proefinstellingen.
 
-We definiëren het verschil tussen beide als:
+Vanaf $t=6$ nemen we een fout van -5 graden aan. Met $q=t-6$ als nieuwe tijd en de opgeslagen beginwaarde $i(6)=80$ geeft Laplace:
 
-#math.equation(block: true, numbering: "(1)", $ delta u_"lim"(t) = u_"PID"(t) - u(t) $)
+#math.equation(block: true, numbering: "(1)", $ I_"nieuw"(s) = 80/s - 10/s^2 quad arrow.r quad i(6+q)=80-10q. $)
 
-Wanneer de begrenzer actief is, geldt bij een begrensde toename:
+De uitgang komt pas uit verzadiging wanneer $40+i < 60$, dus nadat de I-bijdrage tot onder 20 is afgenomen. Dat duurt hier zes seconden na het negatief worden van de fout. De fout vraagt al om minder aansturing, maar de eerder opgebouwde bijdrage houdt de uitgang nog op het maximum.
 
-$ delta u_"lim"(t) > 0 $
+#figure(
+  image("Figuren/integral_windup.png", width: 100%),
+  caption: [Voorgeschreven foutverloop met een ideale, onbegrensde integrator en begrensde uitgang. De I-bijdrage groeit bij positieve fout, blijft staan bij nul fout en neemt pas af bij negatieve fout. De toegepaste PWM blijft tot t = 12 s op het maximum. Dit is een illustratie van het mechanisme, geen simulatie of meting van het aeropendulum; C is hier bewust constant gehouden.],
+) <aero_pendulum_pid--fig:windup>
 
-De regelaar vraagt dan meer PWM dan daadwerkelijk wordt toegepast.
+#pagebreak(weak: true)
 
-=== Integral windup
+=== Windup bij een beperkte PWM-stijgsnelheid
 
-We beschouwen een tijdsinterval waarin de pendulum onder de gewenste hoek blijft.
+In opdracht 4 beperk je niet alleen de maximale uitgang, maar ook de stijging per regelstap. Noem de op het PWM-bereik begrensde vraag $v_("begr",k)$. Bij een ingeschakelde stapbegrenzer geldt, afgezien van afronding:
 
-De regelafwijking is dan positief:
+#math.equation(block: true, numbering: "(1)", $ u_k = min(v_("begr",k), u_(k-1)+Delta u_"max"), quad R_u = (Delta u_"max")/(Delta t). $)
 
-$ e(t) > 0 $
+Dalingen worden direct uitgevoerd. `max_pwm_stap=0` schakelt deze begrenzer uit; het betekent niet dat de uitgang constant wordt gehouden.
 
-In het ideale model, zolang geen integratorbegrenzing wordt bereikt, blijft de integrator daardoor toenemen:
+Tijdens een interval waarin de uitgang met de maximaal toegestane snelheid stijgt, benaderen we de trapvormige PWM door $u(t)=u_a+R_u t$. Neem opnieuw een constante fout $e_0$ en constante overige bijdrage $C$ aan, voordat de interne grenzen zijn bereikt. In het Laplacedomein is dan:
 
-#math.equation(block: true, numbering: "(1)", $ dot(z)(t) = e(t) > 0 $)
+#math.equation(block: true, numbering: "(1)", $ V(s) = (C+i_0)/s + (K_i e_0)/s^2, quad U(s)=u_a/s+R_u/s^2. $)
 
-Voor een constante regelafwijking $e(t) = e_0 > 0$ vinden we:
+Aftrekken en terugtransformeren geeft:
 
-#math.equation(block: true, numbering: "(1)", $ z(t) = z(0) + e_0 t $)
+#math.equation(block: true, numbering: "(1)", $ eqbox(v(t)-u(t)=C+i_0-u_a+(K_i e_0-R_u)t). $)
 
-De bijdrage van de integrator aan de gewenste PWM wordt:
+Als $K_i e_0>R_u$, groeit in dit interval het verschil tussen gevraagde en toegepaste aansturing. De integrator bouwt sneller op dan de uitgang kan volgen. Deze ongelijkheid illustreert het windupmechanisme onder de genoemde aannames; het is geen algemene stabiliteitsgrens voor het aeropendulum.
 
-#math.equation(block: true, numbering: "(1)", $ u_I(t) = K_i z(0) + K_i e_0 t $)
+Bij `max_pwm_stap=1` en `delta_t=0.02` s is $R_u=50$ PWM-telwaarden per seconde. Als bijvoorbeeld $K_i=3$ en $e_0=20$ graden, groeit de I-bijdrage met 60 telwaarden per seconde. Bij constante P- en D-bijdragen loopt de vraag dan 10 telwaarden per seconde verder voor op de uitgang. In de echte proef veranderen de fout en de andere bijdragen, en worden uiteindelijk grenzen bereikt.
 
-De gewenste PWM neemt door de I-term dus lineair toe zolang de regelafwijking constant en positief blijft.
+=== Wat doet de gebruikte Arduino-code?
 
-Wanneer de PWM-snelheidsbegrenzer actief is, kan de toegepaste PWM echter niet sneller toenemen dan $R_u$.
+De sketch gebruikt `PID_v1`. Deze bibliotheek begrenst zowel de I-bijdrage als de PID-uitgang op het ingestelde uitgangsbereik. De integrator in de echte proef groeit dus niet onbeperkt door zoals in het ideale rekenvoorbeeld.
 
-Gedurende een interval waarin de PWM vanaf $u(0)$ met de maximale toegestane snelheid stijgt, geldt:
+De extra PWM-stapbegrenzer wordt echter *na* de PID-berekening toegepast. De werkelijk toegepaste PWM wordt niet gebruikt om de integrator voor deze extra begrenzing te corrigeren. De I-bijdrage kan daardoor toch te groot worden voor de actuele toestand, ook al blijft zij binnen de interne grens. Zie de #link("https://github.com/br3ttb/Arduino-PID-Library/blob/master/PID_v1.cpp")[implementatie van PID_v1].
 
-#math.equation(block: true, numbering: "(1)", $ u(t) = u(0) + R_u t $)
+Overshoot alleen bewijst geen windup: ook P, D en motorvertraging kunnen overshoot veroorzaken. De notebook slaat de toegepaste PWM op, maar niet de interne I-bijdrage of de onbeperkte vraag. Gebruik een vergelijking van proeven met en zonder I en met verschillende stapgrenzen om het mechanisme te onderzoeken; een directe controle van de integrator vraagt extra logging in de firmware.
 
-Om het mechanisme inzichtelijk te maken, nemen we tijdelijk aan dat de P- en D-bijdragen constant blijven.
+#pagebreak(weak: true)
 
-De gewenste PWM kan dan worden geschreven als:
+=== Waarom een lineair stabiele PID toch windup kan vertonen
 
-#math.equation(block: true, numbering: "(1)", $ u_"PID"(t) = C + K_i e_0 t $)
+Voor kleine afwijkingen rond een evenwicht en zonder motorvertraging is de overdrachtsfunctie van het aeropendulum:
 
-Hierin bevat $C$ de constante bijdragen van de regelaar.
+#math.equation(block: true, numbering: "(1)", $ G_p(s)=A/(J s^2+b s+B), quad B=m g l cos(theta_0). $)
 
-Het verschil tussen de gewenste en de toegepaste PWM wordt:
+Hierin geldt $A=l_T k_u$. We gebruiken afwijkingen ten opzichte van het evenwicht en nulbeginvoorwaarden. Voor een ideaal PID-model met D op de fout is:
 
-#math.equation(
-  block: true,
-  numbering: "(1)",
-  $
-    delta u_"lim"(t)
-    = C - u(0) + (K_i e_0 - R_u)t
-  $,
-)
+#math.equation(block: true, numbering: "(1)", $ G_c(s)=K_p+K_i/s+K_d s. $)
 
-Daaruit volgt:
+Zonder begrenzing is de toegepaste uitgang gelijk aan de gevraagde uitgang. De gesloten overdrachtsfunctie van setpointafwijking naar hoekafwijking wordt dan:
 
-#math.equation(block: true, numbering: "(1)", $ eqbox((dif delta u_"lim")/(dif t) = K_i e_0 - R_u) $)
+#math.equation(block: true, numbering: "(1)", $ T(s)=(G_c(s)G_p(s))/(1+G_c(s)G_p(s)) = (A(K_d s^2+K_p s+K_i))/(J s^3+(b+A K_d)s^2+(B+A K_p)s+A K_i). $)
 
-Wanneer:
+De Arduino gebruikt D op de gemeten hoek. Daarvoor wordt de teller $A(K_p s+K_i)$; de noemer blijft gelijk in dit vereenvoudigde model. Voor $K_i>0$ en positieve noemercoefficienten geeft Routh-Hurwitz de stabiliteitsvoorwaarde:
 
-#math.equation(block: true, numbering: "(1)", $ K_i e_0 > R_u $)
+#math.equation(block: true, numbering: "(1)", $ (b+A K_d)(B+A K_p)>J A K_i. $)
 
-groeit het verschil tussen de gewenste en de toegepaste PWM in dit vereenvoudigde scenario.
+Deze voorwaarde gaat over het *onbegrensde lineaire model*. Zodra de toegepaste uitgang afwijkt van de gevraagde uitgang, beschrijft deze overdrachtsfunctie de proef niet meer volledig. Een lineair stabiele regelaar kan daarom bij begrenzing toch windup en traag herstel vertonen. Andersom is niet iedere oscillatie het gevolg van windup. Bij $K_i=0$ is er geen integrerende actie en valt de gemeenschappelijke factor $s$ uit de overdrachtsfunctie weg.
 
-De integrator blijft dus een steeds grotere correctie vragen, terwijl de motor deze correctie niet met dezelfde snelheid kan uitvoeren. Dit is het mechanisme achter integral windup.
+=== Anti-windup: de integrator laten volgen wat werkelijk gebeurt
 
-=== Van wind-up naar overshoot
+Een mogelijke verbetering is *back-calculation*: gebruik het verschil tussen toegepaste en gevraagde uitgang om de integrator bij te sturen. In een continu model:
 
-Stel dat de pendulum na enige tijd de gewenste hoek bereikt.
+#math.equation(block: true, numbering: "(1)", $ dot(i)=K_i e+K_b(u-v), quad K_b>0. $)
 
-Op dat moment geldt:
+Zonder begrenzing is $u=v$ en verdwijnt de extra term. Als de regelaar meer vraagt dan wordt toegepast, is $u-v<0$: de extra term remt de opbouw af of bouwt de integrator af. $K_b$ heeft de eenheid per seconde.
 
-$ e(t_1) = 0 $
+Dit zie je ook met Laplace. Schrijf $v=c+i$, met $c$ de som van de overige bijdragen en $C(s)$ de transformatie daarvan. Dan volgt:
 
-De integrator heeft echter de eerdere regelafwijking opgeteld:
+#math.equation(block: true, numbering: "(1)", $ s I(s)-i_0=K_i E(s)+K_b(U(s)-C(s)-I(s)). $)
 
-#math.equation(block: true, numbering: "(1)", $ z(t_1) = z(0) + integral_0^(t_1) e(tau) dif tau $)
+Dus:
 
-Hoewel de actuele regelafwijking nul is, hoeft de integrator dus niet nul te zijn.
+#math.equation(block: true, numbering: "(1)", $ eqbox(I(s)=(K_i E(s)+K_b(U(s)-C(s))+i_0)/(s+K_b)). $)
 
-De integrerende bijdrage aan de PWM blijft:
-
-#math.equation(block: true, numbering: "(1)", $ u_I(t_1) = K_i z(t_1) $)
-
-De regelaar kan daardoor nog steeds een grote positieve PWM-correctie vragen wanneer de gewenste hoek al is bereikt. Om de opgebouwde integraalterm weer te verminderen, moet de regelafwijking gedurende enige tijd negatief worden.
-
-Uit:
-
-#math.equation(block: true, numbering: "(1)", $ z(t_2) = z(t_1) + integral_(t_1)^(t_2) e(tau) dif tau $)
-
-volgt dat een negatieve regelafwijking de opgebouwde integraal vermindert. Voor evenwicht hoeft de integraal niet nul te worden: de I-term kan juist de benodigde motoruitgang leveren. Een te groot opgebouwde bijdrage kan wel overshoot en een langere insteltijd veroorzaken.
-
-De gebruikte bibliotheek `PID_v1` begrenst zowel de integratorbijdrage als de PID-uitgang. De extra PWM-stapbegrenzer in de sketch werkt echter daarna en koppelt de werkelijk toegepaste PWM niet terug naar de integrator. Daardoor kan de I-term tijdens het achterblijven van de motoruitgang toch te ver oplopen. De bovenstaande lineaire groei geldt slechts zolang de interne begrenzing niet wordt bereikt. Zie de #link("https://github.com/br3ttb/Arduino-PID-Library/blob/master/PID_v1.cpp")[implementatie van PID_v1].
-
-Een kleinere PWM-stap maakt de regeling dus niet vanzelf stabieler. Anti-windup kan de integrator aanpassen aan de werkelijk toegepaste uitgang; het ontwerpen daarvan valt buiten dit practicum.
+Bij een vastgehouden uitgang en constante overige bijdrage krijgt deze integratordynamica een hersteltijd $1/K_b$. Dit is geen overdrachtsfunctie van de volledige niet-lineaire regelkring. De extra terugkoppeling reageert juist op het verschil dat door de begrenzing ontstaat. Deze anti-windupmethode is niet in de huidige sketch ingebouwd; implementatie en afstelling vallen buiten de reguliere opdrachten. Zie ook de #link("https://www.mathworks.com/help/simulink/slref/anti-windup-control-using-a-pid-controller.html")[uitleg over anti-windup en back-calculation].

@@ -3,6 +3,8 @@
 #show: professional-development.with(
   titel: "Memo 1 - Technische Stage",
   documenttype: "Opdrachtbeschrijving",
+  toon-header: false,
+  titelruimte: 1mm,
 )
 
 #heading(level: 2, numbering: none)[

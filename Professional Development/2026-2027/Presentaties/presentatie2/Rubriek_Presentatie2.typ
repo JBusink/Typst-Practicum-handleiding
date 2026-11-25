@@ -1,135 +1,73 @@
 #import "../../../Template Professional Development/template.typ": professional-development
-
 #show: professional-development.with(
   titel: "Rubriek Presentatie 2",
   subtitel: "~ week 13 · Wetenschappelijke illustratie op één slide · 6 minuten",
-  documenttype: "Beoordelingsformulier",
-  liggend: true,
-  tekstgrootte: 9pt,
-  toon-header: false,
-  titelruimte: 1mm,
+  documenttype: "Beoordelingsformulier", liggend: true,
+  tekstgrootte: 9pt, toon-header: false, titelruimte: 1mm,
 )
-
-// Printbare vakjes; per subcriterium wordt één niveau aangekruist.
-#let niveau(body) = grid(
-  columns: (8pt, 1fr), column-gutter: 5pt, align: left + top,
-  box(width: 7.5pt, height: 7.5pt, stroke: 0.6pt + black), body,
+// Gedeelde inhoudsbron: 14 subcriteria, maximaal 28 punten.
+#let onderdelen = json("deelcriteria.json")
+// Python vervangt de plaatsmarkeringen door interactieve PDF-velden.
+#let veld(naam, breedte: 100%, hoogte: 7mm, soort: "text") = link(
+  "https://form.invalid/" + soort + "/" + naam,
+  box(width: breedte, height: hoogte, stroke: 0.5pt + black),
 )
-#let invullijn(label, hoogte: 10mm) = block(width: 100%, height: hoogte)[
-  #text(size: 9pt, weight: "bold", label)
-  #v(1fr)
-  #line(length: 100%, stroke: 0.35pt + black)
+#let invoer(titel, naam, hoogte: 7mm, soort: "text") = [
+  #text(weight: "bold", titel)
+  #v(1mm)
+  #veld(naam, hoogte: hoogte, soort: soort)
 ]
-#let onderdeel(titel, weging) = table.cell(colspan: 4, inset: (x: 6pt, y: 7pt))[
-  *#titel* #h(0.7em)
-  #h(1fr) *Score: ........ *
-]
-#let criterium(titel, uitstekend, voldoende, onvoldoende) = (
-  [*#titel*], niveau(uitstekend), niveau(voldoende), niveau(onvoldoende),
+#let niveau(body, nummer, keuze) = grid(
+  columns: (14pt, 1fr), column-gutter: 6pt, align: left + top,
+  veld("criterium_" + str(nummer) + "/" + keuze, breedte: 14pt, hoogte: 14pt, soort: "radio"), body,
 )
-#let beoordeling(..rijen) = table(
-  columns: (23%, 26%, 26%, 25%),
-  inset: (x: 6pt, y: 6pt),
-  stroke: (x: none, y: 0.3pt + black),
+#let onderdeel(index) = {
+  let groep = onderdelen.at(index)
+  let start = onderdelen.slice(0, index).map(g => g.criteria.len()).sum(default: 0)
+  let rijen = (table.cell(colspan: 5, inset: (x: 6pt, y: 4pt))[
+    *#groep.titel* #h(1fr) *Score:* #veld("score_" + str(index + 1), breedte: 18mm, hoogte: 5mm)
+  ],)
+  for (j, rij) in groep.criteria.enumerate() {
+    rijen += ([*#rij.at(0)*],
+      niveau(rij.at(1), start + j + 1, "Uitstekend"),
+      niveau(rij.at(2), start + j + 1, "Voldoende"),
+      niveau(rij.at(3), start + j + 1, "Onvoldoende"), veld("na_" + str(start + j + 1), breedte: 14pt, hoogte: 14pt, soort: "check"))
+  }
+  rijen
+}
+#let beoordeling(indices) = table(
+  columns: (18%, 26%, 26%, 25%, 5%),
+  inset: (x: 6pt, y: 3pt), stroke: (x: none, y: 0.3pt + black),
   table.hline(y: 0, stroke: 0.8pt + black),
-  table.header(
-    [*Subcriterium*], [*Uitstekend *],
-    [*Voldoende*], [*Onvoldoende*],
-  ),
+  table.header([*Subcriterium*], [*Uitstekend (2 punten)*], [*Voldoende (1 punt)*], [*Onvoldoende (0 punten)*], [*N/A*]),
   table.hline(y: 1, stroke: 0.5pt + black),
-  ..rijen.pos(),
+  ..indices.map(onderdeel).flatten(),
   table.hline(stroke: 0.8pt + black),
 )
-
 #grid(columns: (1.5fr, 1fr, 1fr), gutter: 3mm,
-  invullijn("Student / studentnummer:"),
-  invullijn("Beoordelaar:"),
-  invullijn("Datum:"),
+  invoer("Student / studentnummer:", "student"),
+  invoer("Beoordelaar:", "beoordelaar"),
+  invoer("Datum / stageproject:", "datum_stageproject"),
 )
-// *Gebruik:* kruis per subcriterium één niveau aan. Geef op basis daarvan per
-// hoofdonderdeel een score van uitstekend tot onvoldoende.
-// Een projectoverzicht of onderzoeksresultaten zijn niet vereist.
-
-#beoordeling(
-  onderdeel("1. Technische inhoud en samenhang", 30),
-  ..criterium([1.1 Afbakening en context],
-    [Eén scherp afgebakend technisch onderwerp; functie binnen de stage direct duidelijk.],
-    [Onderwerp afgebakend; functie binnen de stage voldoende duidelijk.],
-    [Onderwerp te breed of onduidelijk; functie binnen de stage niet herkenbaar.]),
-  ..criterium([1.2 Technische werking en relaties],
-    [Werking en relevante fysische principes correct; relaties tussen onderdelen helder zichtbaar.],
-    [Werking grotendeels correct; belangrijkste onderdelen en relaties herkenbaar.],
-    [Essentiële technische fouten of ontbrekende onderdelen; werking blijft onduidelijk.]),
-  ..criterium([1.3 Technische kernboodschap],
-    [Belangrijkste technische inzicht en relevantie direct herkenbaar in de illustratie.],
-    [Technisch inzicht herkenbaar, maar vraagt enige mondelinge toelichting.],
-    [Geen duidelijke technische kernboodschap of onvoldoende verband met het onderwerp.]),
-
-  onderdeel("2. Mondelinge uitleg en tijdgebruik", 20),
-  ..criterium([3.1 Verhaallijn en gebruik van de visual],
-    [Goed voorbereide uitleg; gerichte verwijzingen naar de illustratie; heldere afsluitende kernboodschap.],
-    [Logische uitleg die de illustratie benut; kernboodschap herkenbaar.],
-    [Uitleg moeilijk te volgen of nauwelijks verbonden met de illustratie; kernboodschap ontbreekt.]),
-  ..criterium([2.2 Aansluiting bij medestudenten],
-    [Projectspecifieke begrippen helder verklaard; uitleg sluit doelgericht aan op natuurkundige basiskennis.],
-    [Belangrijke projectspecifieke begrippen uitgelegd; verhaal begrijpelijk voor medestudenten.],
-    [Jargon of onverklaarde technieken belemmeren het begrip bij medestudenten.]),
-  ..criterium([2.3 Tijdgebruik: 6 minuten],
-    [Evenwichtige verdeling tussen context, technische uitleg en kernboodschap; afgerond in circa 6 minuten.],
-    [Presentatie duurt circa 6 minuten; verdeling tussen onderdelen kan beter.],
-    [Duidelijk te kort of te lang, of essentiële uitleg wordt door gebrekkige planning afgebroken.]),
-  onderdeel("3. Beantwoording van vragen", 10),
-  ..criterium([3.1 Technisch inzicht en onderbouwing],
-    [Antwoorden correct; technische werking en gemaakte keuzes overtuigend onderbouwd.],
-    [Belangrijkste vragen correct beantwoord; werking en technische keuzes voldoende toegelicht.],
-    [Essentiële vragen onjuist of onvoldoende beantwoord; werking of keuzes niet uit te leggen.]),
-  ..criterium([3.2 Grenzen van kennis en aanpak],
-    [Herkent aannames en beperkingen; benoemt gericht hoe open vragen kunnen worden onderzocht.],
-    [Herkent belangrijke beperkingen en geeft eerlijk aan wat nog onbekend is.],
-    [Herkent belangrijke beperkingen niet of presenteert onbekende zaken als vaststaand.]),
-)
-
+#v(2mm)
+#beoordeling((0, 1))
 #pagebreak()
 #text(size: 13pt, weight: "bold")[Rubriek Presentatie 2 — vervolg]
 #v(2mm)
-
-#beoordeling(
-
-  onderdeel("3. Vormgeving en visuele communicatie", 30),
-  ..criterium([3.1 Eigen digitale illustratie; één slide],
-    [Eigen digitaal uitgewerkte illustratie; titel, onderschrift en eventuele bronnen vormen één geheel op één slide.],
-    [Eigen digitale illustratie met titel, onderschrift en eventuele bronnen op één slide.],
-    [Geen eigen digitale uitwerking, of presentatie verspreid over meerdere slides.]),
-  ..criterium([3.2 Visuele structuur en selectie],
-    [Heldere leesrichting en hiërarchie; visuele elementen verklaren de werking zonder overbodige details.],
-    [Logische indeling en herkenbare verbanden; weinig overbodige tekst of details.],
-    [Rommelige of onduidelijke structuur; tekstblokken of details overheersen de illustratie.]),
-  ..criterium([3.3 Consistentie en technische notatie],
-    [Symbolen, lijnen en typografie consequent; grootheden, eenheden en benamingen correct waar relevant.],
-    [Vormgeving grotendeels consistent; notatie correct met kleine onvolkomenheden.],
-    [Inconsistente vormgeving of ontbrekende of onjuiste essentiële labels, symbolen of eenheden.]),
-  ..criterium([3.4 Leesbaarheid op schermformaat],
-    [Alle relevante details en labels duidelijk leesbaar; deelfiguren en eventuele grafieken doelgericht gekozen.],
-    [Belangrijkste onderdelen en labels leesbaar; eventuele grafieken voldoende begrijpelijk.],
-    [Essentiële onderdelen, labels of eventuele grafieken onvoldoende leesbaar of begrijpelijk.]),
-
-
-  onderdeel("5. Onderschrift en bronvermelding", 10),
-  ..criterium([5.1 Zelfstandig begrijpelijk onderschrift],
-    [Bondig onderschrift verklaart wat wordt getoond, symbolen, afkortingen en technische kernboodschap.],
-    [Onderschrift verklaart de inhoud en belangrijkste symbolen en afkortingen; kleine onduidelijkheden.],
-    [Onderschrift ontbreekt of geeft onvoldoende uitleg om de illustratie te begrijpen.]),
-  ..criterium([5.2 Herkomst van materiaal],
-    [Bronnen zorgvuldig vermeld; eigen uitwerking en overgenomen of bewerkte onderdelen duidelijk onderscheiden.],
-    [Noodzakelijke bronnen vermeld; herkomst van gebruikt materiaal voldoende duidelijk.],
-    [Noodzakelijke bronvermeldingen ontbreken of overgenomen materiaal wordt als eigen werk gepresenteerd.]),
-
-
+#beoordeling((2, 3, 4))
+#v(2mm)
+// Eindcijfer = totaal / toepasselijke punten * (10 - norm) + norm; automatisch in de invulbare PDF.
+#grid(columns: (1fr, 1fr, 1fr), gutter: 3mm,
+  [*Totaal punten:* #veld("totaal", breedte: 18mm, hoogte: 6mm) / #veld("maximum", breedte: 15mm, hoogte: 6mm)],
+  [*Norm:* #veld("norm", breedte: 22mm, hoogte: 6mm)],
+  [*Eindcijfer:* #veld("eindcijfer", breedte: 25mm, hoogte: 6mm)],
 )
 #v(2mm)
-*Eindcijfer:* score / 44 #footnote[Exacte norm kan aangepast naar inzicht van de docent.]
-#grid(columns: (1fr, 1fr, 0.6fr), gutter: 3mm,
-  invullijn("Sterke punten (met voorbeeld):", hoogte: 13mm),
-  invullijn("Belangrijkste verbeteractie:", hoogte: 13mm),
-  invullijn("Eindcijfer:", hoogte: 13mm),
+#grid(columns: (1fr, 1fr), gutter: 3mm,
+  invoer("Sterke punten (met voorbeeld):", "sterke_punten", hoogte: 23mm, soort: "multi"),
+  invoer("Belangrijkste verbeteractie:", "verbeteractie", hoogte: 23mm, soort: "multi"),
 )
+
+
+
+

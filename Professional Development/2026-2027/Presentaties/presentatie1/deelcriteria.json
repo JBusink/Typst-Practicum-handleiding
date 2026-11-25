@@ -1,0 +1,27 @@
+[
+  {"titel":"1. Context en werkingsprincipe","criteria":[
+    ["1.1 Probleem en context","Stageprobleem scherp afgebakend en helder in de context geplaatst.","Stageprobleem en context herkenbaar en begrijpelijk toegelicht.","Stageprobleem of context blijft onduidelijk."],
+    ["1.2 Relevantie","Overtuigend uitgelegd waarom het probleem van belang is voor de stageorganisatie.","Belang van het probleem voor de stageorganisatie voldoende toegelicht.","Belang van het probleem ontbreekt of blijft onduidelijk."],
+    ["1.3 Theorie en werkingsprincipe","Theorie correct; werkingsprincipe helder gekoppeld aan het stageprobleem.","Belangrijkste theorie en werkingsprincipe grotendeels correct uitgelegd.","Essentiële theorie ontbreekt of bevat wezenlijke fouten."]
+  ]},
+  {"titel":"2. Doel en aanpak","criteria":[
+    ["2.1 Doel en afbakening","Concreet, scherp afgebakend doel met duidelijke beoogde opbrengst.","Doel en beoogde opbrengst zijn herkenbaar en voldoende afgebakend.","Doel onduidelijk of te breed; beoogde opbrengst ontbreekt."],
+    ["2.2 Eigen bijdrage","Eigen bijdrage en verantwoordelijkheid helder onderscheiden van het overige project.","Eigen bijdrage aan het project voldoende herkenbaar.","Eigen bijdrage ontbreekt of is niet te onderscheiden."],
+    ["2.3 Aanpak en vervolgstappen","Logische, haalbare aanpak met passende succescriteria en concrete vervolgstappen.","Aanpak en eerstvolgende stappen grotendeels logisch en passend bij het doel.","Aanpak ontbreekt of vervolgstappen sluiten niet aan op het doel."]
+  ]},
+  {"titel":"3. Meetopstelling en visual","criteria":[
+    ["3.1 Meetketen en meetprincipe","Correcte meetketen; helder wat wordt ingesteld en gemeten en hoe de meting werkt.","Opstelling en meetprincipe begrijpelijk; instellingen en meetpunten herkenbaar.","Opstelling of meetprincipe onduidelijk of onjuist; essentiële meetpunten ontbreken."],
+    ["3.2 Koppeling met het doel","Keuzes overtuigend onderbouwd vanuit het doel van de meting.","Opstelling past bij het doel; belangrijkste keuzes voldoende toegelicht.","Relatie tussen opstelling en doel ontbreekt of keuzes zijn niet toegelicht."],
+    ["3.3 Leesbaarheid en toelichting","Leesbare visual met duidelijke onderdelen, labels en zelfstandig begrijpelijk onderschrift.","Visual, labels en onderschrift maken de belangrijkste onderdelen begrijpelijk.","Visual mist essentiële informatie of labels en toelichting zijn onduidelijk."],
+    ["3.4 Ontwerpstatus en beperkingen","Ontwerpstatus en relevante beperkingen helder toegelicht.","Ontwerpstatus benoemd; belangrijkste beperkingen herkend.","Ontwerpstatus onduidelijk of belangrijke beperkingen niet herkend."]
+  ]},
+  {"titel":"4. Voorbereiding en verhaallijn","criteria":[
+    ["4.1 Opbouw en samenhang","Samenhangend verhaal van context via doel naar meting; duidelijke overgangen.","Verhaal logisch te volgen; context, doel en meting herkenbaar verbonden.","Verhaal moeilijk te volgen; verbanden tussen onderdelen ontbreken."],
+    ["4.2 Uitleg en gebruik van visuals","Begrippen helder uitgelegd; visuals doelgericht gebruikt om het publiek mee te nemen.","Belangrijke begrippen uitgelegd; visuals ondersteunen het verhaal.","Begrippen blijven onduidelijk of visuals ondersteunen de uitleg onvoldoende."],
+    ["4.3 Voorbereiding en tijd","Goed geoefend; evenwichtige tijdverdeling en afgerond in ongeveer 8 minuten.","Voldoende voorbereid; presentatie duurt ongeveer 8 minuten.","Onvoldoende voorbereid of duidelijk te kort of te lang."]
+  ]},
+  {"titel":"5. Kritische vragen","criteria":[
+    ["5.1 Juistheid en onderbouwing","Antwoorden correct en inhoudelijk onderbouwd; gemaakte keuzes overtuigend toegelicht.","Belangrijkste vragen correct beantwoord; keuzes voldoende toegelicht.","Essentiële vragen onjuist of onvoldoende beantwoord; keuzes niet toegelicht."],
+    ["5.2 Grenzen en vervolgstappen","Benoemt aannames en grenzen en geeft gericht aan hoe open vragen onderzocht worden.","Herkent wat nog onbekend is en benoemt een passende vervolgstap.","Grenzen van kennis blijven onbenoemd of een passende vervolgstap ontbreekt."]
+  ]}
+]

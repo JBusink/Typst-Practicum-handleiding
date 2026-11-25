@@ -1,0 +1,117 @@
+[
+  {
+    "titel": "1. Voortgang en resultaten",
+    "criteria": [
+      [
+        "1.1 Voortgang",
+        "Volledig en concreet beeld van de voortgang ten opzichte van vorige rapportages.",
+        "Voortgang globaal beschreven; enkele ontwikkelingen blijven onduidelijk.",
+        "Voortgang nauwelijks beschreven of niet te volgen."
+      ],
+      [
+        "1.2 Resultaten en toelichting",
+        "Resultaten volledig, helder en logisch toegelicht.",
+        "Resultaten grotendeels duidelijk; details of structuur kunnen beter.",
+        "Resultaten onvolledig, onduidelijk of onsamenhangend toegelicht."
+      ],
+      [
+        "1.3 Analyses en onderbouwing",
+        "Analyses correct uitgevoerd en overtuigend onderbouwd.",
+        "Analyses grotendeels correct; onderbouwing deels beperkt.",
+        "Analyses ontbreken, zijn wezenlijk foutief of niet onderbouwd."
+      ]
+    ]
+  },
+  {
+    "titel": "2. Discussie en volgende stappen",
+    "criteria": [
+      [
+        "2.1 Interpretatie en stagedoel",
+        "Resultaten helder geïnterpreteerd en overtuigend gekoppeld aan het stagedoel.",
+        "Interpretatie grotendeels duidelijk; relatie met het stagedoel herkenbaar.",
+        "Interpretatie onduidelijk of verband met het stagedoel ontbreekt."
+      ],
+      [
+        "2.2 Conclusies, inzichten en beperkingen",
+        "Conclusies logisch onderbouwd; belangrijke inzichten en beperkingen expliciet benoemd.",
+        "Conclusies grotendeels logisch; enkele inzichten en beperkingen benoemd.",
+        "Conclusies onlogisch of inzichten en belangrijke beperkingen ontbreken."
+      ],
+      [
+        "2.3 Vervolgstappen",
+        "Concrete, haalbare vervolgstappen volgen logisch uit de resultaten en discussie.",
+        "Vervolgstappen herkenbaar en grotendeels haalbaar, maar nog globaal.",
+        "Vervolgstappen ontbreken, zijn onhaalbaar of sluiten niet aan."
+      ]
+    ]
+  },
+  {
+    "titel": "3. Schematische tekening en toelichting",
+    "criteria": [
+      [
+        "3.1 Digitale schets en juistheid",
+        "Professionele digitale schets geeft de experimentele situatie volledig en correct weer.",
+        "Digitale schets grotendeels duidelijk en representatief; kleine onvolkomenheden.",
+        "Schets onduidelijk, incompleet of onjuist; digitale uitwerking ontbreekt."
+      ],
+      [
+        "3.2 Toelichting en onderschrift",
+        "Toelichting en onderschrift maken de opstelling zelfstandig begrijpelijk en reproduceerbaar.",
+        "Toelichting en onderschrift grotendeels begrijpelijk; enkele details ontbreken.",
+        "Toelichting of onderschrift ontbreekt of maakt de opstelling onvoldoende begrijpelijk."
+      ],
+      [
+        "3.3 Uitvoering en beperkingen",
+        "Belangrijke uitvoeringsdetails en beperkingen helder en gericht toegelicht.",
+        "Belangrijkste uitvoeringsdetails en beperkingen herkenbaar benoemd.",
+        "Essentiële uitvoeringsdetails of beperkingen ontbreken."
+      ]
+    ]
+  },
+  {
+    "titel": "4. Opmaak figuren en onderschrift",
+    "criteria": [
+      [
+        "4.1 Nummering, labels en vormgeving",
+        "Figuren professioneel en consistent opgemaakt, met correcte nummering en leesbare labels.",
+        "Figuren leesbaar; kleine onvolkomenheden in labels, nummering of opmaak.",
+        "Figuren slordig of onvolledig; essentiële labels of nummering ontbreken."
+      ],
+      [
+        "4.2 Selectie en relevantie",
+        "Beknopte selectie van relevante figuren; geen overbodige data.",
+        "Figuren grotendeels relevant; enkele overbodige figuren of details.",
+        "Veel irrelevante of overbodige data; relevante figuren ontbreken."
+      ],
+      [
+        "4.3 Onderschrift en interpretatie",
+        "Figuur en onderschrift zelfstandig leesbaar; elementen uitgelegd en interpretatie ondersteund.",
+        "Onderschrift grotendeels duidelijk; figuur ondersteunt de interpretatie deels.",
+        "Onderschrift of uitleg van elementen ontbreekt; interpretatie onvoldoende ondersteund."
+      ]
+    ]
+  },
+  {
+    "titel": "5. Algemene criteria",
+    "criteria": [
+      [
+        "5.1 Lengte en inlevering",
+        "Binnen de afgesproken termijn ingeleverd; bondig en maximaal 4 A4.",
+        "Op tijd ingeleverd en maximaal 4 A4; tekst kan beknopter.",
+        "Te laat ingeleverd of langer dan 4 A4."
+      ],
+      [
+        "5.2 Taal en lay-out",
+        "Correcte taal en verzorgde, consistente lay-out ondersteunen de leesbaarheid.",
+        "Tekst en lay-out leesbaar, met kleine fouten of inconsistenties.",
+        "Taalfouten of onoverzichtelijke lay-out belemmeren het begrip."
+      ],
+      [
+        "5.3 Bronnen en eigen werk",
+        "Bronnen zorgvuldig vermeld; eigen werk herkenbaar; eventueel AI-gebruik met prompts verantwoord.",
+        "Bronnen en eventueel AI-gebruik herkenbaar verantwoord, met kleine onvolkomenheden.",
+        "Bronnen of verantwoording van AI-gebruik ontbreken; overgenomen werk niet herkenbaar."
+      ]
+    ]
+  }
+]

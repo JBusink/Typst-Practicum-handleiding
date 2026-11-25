@@ -40,7 +40,7 @@
     txt((3.8, 6.4), [GND], anchor: "east")
 
     // Logische voeding L298N
-    txt((3.8, 2.3), [3.3V], anchor: "east")
+    // txt((3.8, 2.3), [3.3V], anchor: "east")
 
     // Motorbesturing
     txt((3.8, 4.7), [D9 / PWM], anchor: "east")
@@ -93,7 +93,7 @@
     txt((9.2, 4.7), [ENA], anchor: "west")
     txt((9.2, 3.9), [IN1], anchor: "west")
     txt((9.2, 3.1), [IN2], anchor: "west")
-    txt((9.2, 2.3), [5V], anchor: "west")
+    // txt((9.2, 2.3), [5V], anchor: "west")
 
     // Uitgangen motor
     txt((12.8, 3.2), [OUT1], anchor: "east")
@@ -105,7 +105,7 @@
 
 
     // Voeding
-    txt((11, 1.8), [GND])
+    // txt((11, 1.8), [GND])
 
     // PWM en richting
     wire((4, 4.7), (9, 4.7))
@@ -114,12 +114,12 @@
 
     // 5V-logicavoeding:
     // jumper 5V-EN verwijderd.
-    wire(
-      (4, 2.3),
-      // (6, 5.5),
-      // (6, 2.3),
-      (9, 2.3),
-    )
+    // wire(
+    //   (4, 2.3),
+    //   // (6, 5.5),
+    //   // (6, 2.3),
+    //   (9, 2.3),
+    // )
 
     // ========================================
     // 4. ELEKTROMOTOR
@@ -188,16 +188,16 @@
     // ========================================
 
     // Massa Arduino
-    wire(
-      (1, 1.5),
-      (1, 0),
-    )
+    // wire(
+    //   (1, 1.5),
+    //   (1, 0),
+    // )
 
     // Massa L298N
-    wire(
-      (11, 1.5),
-      (11, 0),
-    )
+    // wire(
+    //   (11, 1.5),
+    //   (11, 0),
+    // )
 
     // Massa externe voeding
     // wire(
@@ -207,14 +207,14 @@
     // )
 
     // Gemeenschappelijke GND-rail
-    wire((1, 0), (11., 0))
+    // wire((1, 0), (11., 0))
 
     // dot((1, 0))
     // dot((11, 0))
     // dot((19.4, 0))
 
-    earth("gnd", (11., 0))
-    txt((6, -0.35), [ GND])
+    // earth("gnd", (11., 0))
+    // txt((6, -0.35), [ GND])
 
     // ========================================
     // OPMERKINGEN

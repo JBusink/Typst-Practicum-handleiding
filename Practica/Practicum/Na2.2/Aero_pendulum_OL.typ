@@ -8,26 +8,26 @@
 #heading(level: 1, numbering: none)[Leerdoelen]
 
 #[
-#set list(marker: leerdoel-teken)
-- Je kunt overweg met de Arduino IDE en begrijpt de werking van een H-brug, PWM en een hoeksensor.
+  #set list(marker: leerdoel-teken)
+  - Je kunt overweg met de Arduino IDE en begrijpt de werking van een H-brug, PWM en een hoeksensor.
 
-- Je begrijpt de basis van I#super[2]C communicatie en weet de functie van SDA en SCL.
+  - Je begrijpt de basis van I#super[2]C communicatie en weet de functie van SDA en SCL.
 
-- Je kunt vanuit Python de Arduino aansturen, meetgegevens opslaan en deze vervolgens analyseren en visualiseren.
+  - Je kunt vanuit Python de Arduino aansturen, meetgegevens opslaan en deze vervolgens analyseren en visualiseren.
 
-- Je kunt de dynamische respons van een simpel open-loop systeem experimenteel bepalen.
+  - Je kunt de dynamische respons van een simpel open-loop systeem experimenteel bepalen.
 ]
 
 #v(1fr)
 
 #veiligheid(title: [Veiligheid])[
-+ Houd tijdens de metingen voldoende afstand van de draaiende propeller en raak deze nooit aan wanneer de voeding is ingeschakeld.
+  + Houd tijdens de metingen voldoende afstand van de draaiende propeller en raak deze nooit aan wanneer de voeding is ingeschakeld.
 
-+ Controleer vóór iedere meting of het aeropendulum vrij kan bewegen en of zich geen objecten binnen het bewegingsbereik bevinden.
+  + Controleer vóór iedere meting of het aeropendulum vrij kan bewegen en of zich geen objecten binnen het bewegingsbereik bevinden.
 
-+ De hoeksensor werkt op *3,3 V*. Sluit deze nooit rechtstreeks aan op de 5 V van de Arduino.
+  + De hoeksensor werkt op *3,3 V*. Sluit deze nooit rechtstreeks aan op de 5 V van de Arduino.
 
-+ Twijfel je over een handeling of apparaat? Vraag dit altijd aan de practicumbegeleider.
+  + Twijfel je over een handeling of apparaat? Vraag dit altijd aan de practicumbegeleider.
 
 ]
 
@@ -72,7 +72,7 @@ waarbij $J$ het massatraagheidsmoment van het aeropendulum en $alpha equiv dot.d
 
 #figure(
   [
-#box(image("Figuren/aeropendulum.pdf", width: 55.0%))
+    #box(image("Figuren/aeropendulum.pdf", width: 55.0%))
   ],
   caption: [Schematische weergave van het aeropendulum en de relevante krachten.],
   kind: image,
@@ -142,7 +142,7 @@ In onze opstelling genereert pin D9 van de Arduino het PWM-signaal. Dit signaal 
 
 #figure(
   [
-#box(image("Figuren/PWM.png", width: 50.0%))
+    #box(image("Figuren/PWM.png", width: 50.0%))
   ],
   caption: [Voorbeeld van PWM-signalen met verschillende duty cycles. De amplitude blijft gelijk, maar de verhouding tussen de aan- en uittijd verandert.],
   kind: image,
@@ -160,33 +160,33 @@ mogelijke waarden. Een ruwe sensorwaarde kan worden omgerekend naar een hoek vol
 
 #math.equation(block: true, numbering: "(1)", $theta = upright("sensorwaarde") / 4096 thin 360^compose .$)
 
-De sensor wordt digitaal uitgelezen via het #strong[I#super[2]C-protocol], zie #link(<app:i2c>)[Appendix C] voor uitleg over deze communicatieprotocol. Hiervoor zijn twee verbindingen nodig: SDA (#emph[Serial Data]) voor het versturen van gegevens en SCL (#emph[Serial Clock]) voor het kloksignaal. In deze opstelling is SDA aangesloten op A4 en SCL op A5 van de Arduino. 
+De sensor wordt digitaal uitgelezen via het #strong[I#super[2]C-protocol], zie #link(<app:i2c>)[Appendix C] voor uitleg over deze communicatieprotocol. Hiervoor zijn twee verbindingen nodig: SDA (#emph[Serial Data]) voor het versturen van gegevens en SCL (#emph[Serial Clock]) voor het kloksignaal. In deze opstelling is SDA aangesloten op A4 en SCL op A5 van de Arduino.
 Het volledige schakelschema is te vinden in #link(<app:schema>)[Appendix B] \
 \
 De positie van de magneet ten opzichte van de sensor is belangrijk. Wanneer de magneet te ver van de sensor staat of niet goed boven het midden van de sensor is geplaatst, kan de hoekmeting onbetrouwbaar worden. Controleer daarom voor iedere meting of de sensor correct functioneert. Wanneer de arm langzaam met de hand wordt bewogen, moet de gemeten hoek vloeiend veranderen. Een constante waarde, grote sprongen of een foutmelding kan betekenen dat de magneet niet correct ten opzichte van de sensor staat.
 
 
-#pagebreak(weak:true)
+#pagebreak(weak: true)
 
 #voorbereiding(title: [Voorbereiding])[
-+ Installeer de Arduino IDE en de Python-omgeving op je laptop. Controleer of de Arduino Uno R4 Minima wordt herkend en dat de juiste poort kan worden geselecteerd #link("https://www.arduino.cc/en/software/")[*Link naar Arduino IDE*]. 
+  + Installeer de Arduino IDE en de Python-omgeving op je laptop. Controleer of de Arduino Uno R4 Minima wordt herkend en dat de juiste poort kan worden geselecteerd #link("https://www.arduino.cc/en/software/")[*Link naar Arduino IDE*].
 
-+ Installeer de bibliotheek `AS5600` in de Arduino IDE. Controleer of de bibliotheek correct is geïnstalleerd door een voorbeeldsketch te openen en te uploaden naar de Arduino.
+  + Installeer de bibliotheek `AS5600` in de Arduino IDE. Controleer of de bibliotheek correct is geïnstalleerd door een voorbeeldsketch te openen en te uploaden naar de Arduino.
 
-+ Clone or download the github repository of the practicum guide. Controleer of de bestanden correct zijn gedownload en dat je toegang hebt tot de arduino- en pythonbestanden in de map. #link("+ https://github.com/HvA-TN/Practica/tree/main
+  + Clone or download the github repository of the practicum guide. Controleer of de bestanden correct zijn gedownload en dat je toegang hebt tot de arduino- en pythonbestanden in de map. #link("https://github.com/HvA-TN/Practica/tree/main/leerjaar_2/practicum2_2
 ")[*Link naar github repository*]
 
-+ Bekijk de geometrie van het aeropendulum. Onder welke voorwaarde geldt $l = l_T$? Leg in woorden uit wat deze aanname fysisch betekent.
+  + Bekijk de geometrie van het aeropendulum. Onder welke voorwaarde geldt $l = l_T$? Leg in woorden uit wat deze aanname fysisch betekent.
 
-+ In de stationaire toestand staat de arm stil en zijn de momenten rond het draaipunt in evenwicht. Laat zien dat dan geldt: #math.equation(block: true, numbering: "(1)", $l_T F_T = m g l sin theta .$)
+  + In de stationaire toestand staat de arm stil en zijn de momenten rond het draaipunt in evenwicht. Laat zien dat dan geldt: #math.equation(block: true, numbering: "(1)", $l_T F_T = m g l sin theta .$)
 
-+ De motor zet niet al het opgenomen elektrische vermogen om in mechanisch vermogen. Neem een rendement van $eta = 0.70$ aan: #math.equation(block: true, numbering: "(1)", $P_(upright(m e c h)) = eta U I .$) Bereken bij een voedingsspanning van $U = 5$ V het mechanisch vermogen voor een aantal verschillende motorstromen.
+  + De motor zet niet al het opgenomen elektrische vermogen om in mechanisch vermogen. Neem een rendement van $eta = 0.70$ aan: #math.equation(block: true, numbering: "(1)", $P_(upright(m e c h)) = eta U I .$) Bereken bij een voedingsspanning van $U = 5$ V het mechanisch vermogen voor een aantal verschillende motorstromen.
 
-+ Neem aan dat de stuwkracht van de propeller evenredig is met het mechanisch vermogen: #math.equation(block: true, numbering: "(1)", $F_T = C P_(upright(m e c h)) \,$) waarbij $C$ een constante is die de eigenschappen van de motor en propeller beschrijft. Combineer de bovenstaande vergelijkingen en leid een uitdrukking af voor de stationaire hoek $theta$ als functie van de motorstroom $I$.
+  + Neem aan dat de stuwkracht van de propeller evenredig is met het mechanisch vermogen: #math.equation(block: true, numbering: "(1)", $F_T = C P_(upright(m e c h)) \,$) waarbij $C$ een constante is die de eigenschappen van de motor en propeller beschrijft. Combineer de bovenstaande vergelijkingen en leid een uitdrukking af voor de stationaire hoek $theta$ als functie van de motorstroom $I$.
 
-+ Kies realistische waarden voor $m$, $l$, $l_T$ en $C$. Licht kort toe waarom je deze waarden hebt gekozen. Maak vervolgens in Desmos een grafiek van $theta$ als functie van $I$.
+  + Kies realistische waarden voor $m$, $l$, $l_T$ en $C$. Licht kort toe waarom je deze waarden hebt gekozen. Maak vervolgens in Desmos een grafiek van $theta$ als functie van $I$.
 
-+ Voorspel op basis van je grafiek wat er gebeurt wanneer de motorstroom wordt verhoogd. Verwacht je dat het eenvoudige model voor alle motorstromen even goed werkt? Leg kort uit.
+  + Voorspel op basis van je grafiek wat er gebeurt wanneer de motorstroom wordt verhoogd. Verwacht je dat het eenvoudige model voor alle motorstromen even goed werkt? Leg kort uit.
 
 ]
 
@@ -197,13 +197,13 @@ De positie van de magneet ten opzichte van de sensor is belangrijk. Wanneer de m
 Werk de opdrachten in onderstaande volgorde uit. Open iedere sketch vanuit zijn eigen gelijknamige map onder `Arduino/OpenLoop`. Selecteer in de Arduino IDE de Arduino Uno R4 Minima en de juiste poort. Installeer de bibliotheek `AS5600` van Rob Tillaart. Alle drie de scripts gebruiken 115200 baud.
 
 #opdracht(title: [Opdracht 0: opbouw van de opstelling en aansluitschema])[
-+ Zet de Arduino Uno R4 Minima, AS5600-hoeksensor, L298N H-brug, motor en externe voeding klaar. Bekijk hoe de arm en de magneet bij het draaipunt zijn gemonteerd. Controleer of de arm vrij kan bewegen.
+  + Zet de Arduino Uno R4 Minima, AS5600-hoeksensor, L298N H-brug, motor en externe voeding klaar. Bekijk hoe de arm en de magneet bij het draaipunt zijn gemonteerd. Controleer of de arm vrij kan bewegen.
 
-+ Bouw de opstelling op met uitgeschakelde externe voeding en losgekoppelde USB-kabel. Sluit de hoeksensor aan volgens tabel~#ref(label("aero_pendulum_ol--tab:aansluitingen"), supplement: none). Controleer per draad de Arduino-pin, draadkleur en aansluiting op de component. De H-brug gaan we in de volgende opdracht aansluiten.
+  + Bouw de opstelling op met uitgeschakelde externe voeding en losgekoppelde USB-kabel. Sluit de hoeksensor aan volgens tabel~#ref(label("aero_pendulum_ol--tab:aansluitingen"), supplement: none). Controleer per draad de Arduino-pin, draadkleur en aansluiting op de component. De H-brug gaan we in de volgende opdracht aansluiten.
 
-+ Laat de aansluiting van motor en de externe voeding op de H-brug aansluiting controleren door de practicumbegeleider. Spreek de voedingsspanning en stroomlimiet af en noteer deze in je labjournaal.
+  + Laat de aansluiting van motor en de externe voeding op de H-brug aansluiting controleren door de practicumbegeleider. Spreek de voedingsspanning en stroomlimiet af en noteer deze in je labjournaal.
 
-+ Laat de complete opstelling controleren voordat je USB aansluit. Houd de motorvoeding uitgeschakeld: in opdracht 1 test je eerst alleen de hoeksensor met `Stap_1_Sensor.ino`.
+  + Laat de complete opstelling controleren voordat je USB aansluit. Houd de motorvoeding uitgeschakeld: in opdracht 1 test je eerst alleen de hoeksensor met `Stap_1_Sensor.ino`.
 
 ]
 
@@ -222,7 +222,6 @@ Werk de opdrachten in onderstaande volgorde uit. Open iedere sketch vanuit zijn 
     [A4], [Groen], [Hoeksensor], [SDA],
     [A5], [Wit], [Hoeksensor], [SCL],
     table.hline(y: 5, stroke: 0.4pt),
-
   ),
   caption: [Aansluitingen van de Arduino naar de AS5600-hoeksensor.],
   kind: table,
@@ -232,15 +231,15 @@ Werk de opdrachten in onderstaande volgorde uit. Open iedere sketch vanuit zijn 
 #pagebreak(weak: true)
 
 #opdracht(title: [Opdracht 1: hoeksensor uittesten met stap 1])[
-+ Gebruik de in opdracht 0 opgebouwde en gecontroleerde opstelling. Laat de motorvoeding uitgeschakeld en sluit alleen USB aan op de Arduino. Open `Arduino/OpenLoop/Stap_1_Sensor/Stap_1_Sensor.ino`: deze sketch leest uitsluitend de hoeksensor uit en stuurt de motor niet aan. Controleer in de code of je de juiste poorten uitleest.
+  + Gebruik de in opdracht 0 opgebouwde en gecontroleerde opstelling. Laat de motorvoeding uitgeschakeld en sluit alleen USB aan op de Arduino. Open `Arduino/OpenLoop/Stap_1_Sensor/Stap_1_Sensor.ino`: deze sketch leest uitsluitend de hoeksensor uit en stuurt de motor niet aan. Controleer in de code of je de juiste poorten uitleest.
 
-+ Upload het script en open Serial Monitor of Serial Plotter op 115200 baud. Het script geeft iedere 100 ms een regel zoals `Hoek:90.000` weer.
+  + Upload het script en open Serial Monitor of Serial Plotter op 115200 baud. Het script geeft iedere 100 ms een regel zoals `Hoek:90.000` weer.
 
-+ Bekijk de omzetting `sensor.readAngle() * 360.0 / 4096.0` in de code. Leg uit waarom door 4096 wordt gedeeld en bepaal hoeveel graden een sensorstap voorstelt.
+  + Bekijk de omzetting `sensor.readAngle() * 360.0 / 4096.0` in de code. Leg uit waarom door 4096 wordt gedeeld en bepaal hoeveel graden een sensorstap voorstelt.
 
-+ Beweeg de arm langzaam met de hand. Controleer of de gemeten hoek vloeiend verandert en noteer de sensorhoek bij de verticale ruststand en bij enkele bekende armstanden. Onderzoek in welke richting de sensorhoek toeneemt en waar de overgang tussen 359 en 0 graden ligt.
+  + Beweeg de arm langzaam met de hand. Controleer of de gemeten hoek vloeiend verandert en noteer de sensorhoek bij de verticale ruststand en bij enkele bekende armstanden. Onderzoek in welke richting de sensorhoek toeneemt en waar de overgang tussen 359 en 0 graden ligt.
 
-+ Bewaar je waarnemingen in het labjournaal. Laat een constante waarde, onverwachte sprongen of een onjuiste hoek eerst controleren voordat je de motor aansluit. Deze scripts controleren de sensorstatus niet automatisch.
+  + Bewaar je waarnemingen in het labjournaal. Laat een constante waarde, onverwachte sprongen of een onjuiste hoek eerst controleren voordat je de motor aansluit. Deze scripts controleren de sensorstatus niet automatisch.
 
 ]
 
@@ -248,21 +247,21 @@ Werk de opdrachten in onderstaande volgorde uit. Open iedere sketch vanuit zijn 
 #pagebreak(weak: true)
 
 #opdracht(title: [Opdracht 2: vaste PWM en stationaire hoek])[
-+  Sluit de voeding en de H-brug aan volgens het schema @aero_pendulum_ol--tab:aansluitingen2. 
+  + Sluit de voeding en de H-brug aan volgens het schema @aero_pendulum_ol--tab:aansluitingen2.
 
-+ Open `Stap_2_PWM_en_sensor/Stap_2_PWM_en_sensor.ino`. Schakel de voeding uit en controleer de in opdracht 0 aangesloten H-brug en motor. Laat de motorvoeding en  de ENA-aansluiting controleren door de begeleider.
+  + Open `Stap_2_PWM_en_sensor/Stap_2_PWM_en_sensor.ino`. Schakel de voeding uit en controleer de in opdracht 0 aangesloten H-brug en motor. Laat de motorvoeding en  de ENA-aansluiting controleren door de begeleider.
 
-+ Zoek `pwm_waarde` en de drie motorpinnen op in de code. Leg uit hoe D9 het PWM-signaal levert en hoe D10 en D11 de draairichting vastleggen. Bereken de duty cycle bij de ingestelde waarde met $D = upright("pwm_waarde") / 255$.
+  + Zoek `pwm_waarde` en de drie motorpinnen op in de code. Leg uit hoe D9 het PWM-signaal levert en hoe D10 en D11 de draairichting vastleggen. Bereken de duty cycle bij de ingestelde waarde met $D = upright("pwm_waarde") / 255$.
 
-+ Spreek met de begeleider een veilige voedingsspanning en stroomlimiet af, dit is typisch rond de 5V. Het codebereik voor de PWM (0-255) is geen vastgesteld veilig werkbereik, dit hangt af van de voedingsspanning. Verder volgt de stroom uit de belasting van de motor en de propeller.  
+  + Spreek met de begeleider een veilige voedingsspanning en stroomlimiet af, dit is typisch rond de 5V. Het codebereik voor de PWM (0-255) is geen vastgesteld veilig werkbereik, dit hangt af van de voedingsspanning. Verder volgt de stroom uit de belasting van de motor en de propeller.
 
-+ Kies vervolgens een PWM-waarde en upload opnieuw met de motorvoeding uit. Schakel daarna de motorvoeding in. De sketch stuurt de motor direct na uploaden of resetten aan met `pwm_waarde` #footnote[Je kunt de Arduino resetten (bij bijvoorbeeld een storign) door de resetknop op de Arduino één keer in te drukken. Ook het openen van een seriele verbinding kan een reset veroorzaken.]. Er is geen startcommando, automatische meetduur of softwarematige stop in dit script; stop door de motorvoeding uit te schakelen.
+  + Kies vervolgens een PWM-waarde en upload opnieuw met de motorvoeding uit. Schakel daarna de motorvoeding in. De sketch stuurt de motor direct na uploaden of resetten aan met `pwm_waarde` #footnote[Je kunt de Arduino resetten (bij bijvoorbeeld een storign) door de resetknop op de Arduino één keer in te drukken. Ook het openen van een seriele verbinding kan een reset veroorzaken.]. Er is geen startcommando, automatische meetduur of softwarematige stop in dit script; stop door de motorvoeding uit te schakelen.
 
-+ Bekijk de hoek in Serial Monitor of Serial Plotter. Wacht tot de arm een stationaire positie bereikt, of noteer dat dit niet gebeurt. Noteer de PWM-waarde, duty cycle, stationaire werkhoek, voedingsspanning en motorstroom.
+  + Bekijk de hoek in Serial Monitor of Serial Plotter. Wacht tot de arm een stationaire positie bereikt, of noteer dat dit niet gebeurt. Noteer de PWM-waarde, duty cycle, stationaire werkhoek, voedingsspanning en motorstroom.
 
-+ Herhaal dit voor meerdere PWM-waarden, noteer de maximale hoek en de bijbehorende motorstroom. 
+  + Herhaal dit voor meerdere PWM-waarden, noteer de maximale hoek en de bijbehorende motorstroom.
 
-+ Maak een grafiek van de gemiddelde stationaire werkhoek tegen de PWM-waarde, met foutbalken op basis van de herhalingen. Bepaal de dode zone en onderzoek of de relatie lineair is. Dit script verstuurt alleen `Hoek:`-regels, zonder tijdstempels of CSV-kop.
+  + Maak een grafiek van de gemiddelde stationaire werkhoek tegen de PWM-waarde, met foutbalken op basis van de herhalingen. Bepaal de dode zone en onderzoek of de relatie lineair is. Dit script verstuurt alleen `Hoek:`-regels, zonder tijdstempels of CSV-kop.
 
 ]
 
@@ -289,35 +288,35 @@ Werk de opdrachten in onderstaande volgorde uit. Open iedere sketch vanuit zijn 
 #pagebreak(weak: true)
 
 #opdracht(title: [Opdracht 3: aansturen en meten met Python])[
-+ Open `Stap_3_Python_aansturing/Stap_3_Python_aansturing.ino` en upload met uitgeschakelde motorvoeding. De motor begint bij deze sketch met PWM 0. Sluit Serial Monitor en Serial Plotter voordat Python dezelfde poort opent.
+  + Open `Stap_3_Python_aansturing/Stap_3_Python_aansturing.ino` en upload met uitgeschakelde motorvoeding. De motor begint bij deze sketch met PWM 0. Sluit Serial Monitor en Serial Plotter voordat Python dezelfde poort opent.
 
-+ Installeer in je Python-omgeving `pyserial`, `pandas` en `matplotlib`. 
+  + Installeer in je Python-omgeving `pyserial`, `pandas` en `matplotlib`.
 
-+ Open Practicum2.2/open_loop/script.ipynb en controleer of je de eerste cel kunt runnen.
+  + Open Practicum2.2/open_loop/script.ipynb en controleer of je de eerste cel kunt runnen.
 
-+ Test de nulhoek van de sensor bij PWM 0. Controleer of de gemeten hoek vloeiend verandert wanneer je de arm langzaam met de hand beweegt. Noteer de beginhoek in het labjournaal.
+  + Test de nulhoek van de sensor bij PWM 0. Controleer of de gemeten hoek vloeiend verandert wanneer je de arm langzaam met de hand beweegt. Noteer de beginhoek in het labjournaal.
 
-+ Sla iedere proef op onder een eigen bestandsnaam. De Arduino verstuurt meetregels als `tijd_in_ms,hoek_in_graden`, zonder kopregel. De tijd loopt vanaf het starten van de Arduino. 
+  + Sla iedere proef op onder een eigen bestandsnaam. De Arduino verstuurt meetregels als `tijd_in_ms,hoek_in_graden`, zonder kopregel. De tijd loopt vanaf het starten van de Arduino.
 
-+ Herhaal de metingen minimaal drie keer per PWM-instelling. Noteer de PWM-waarde, voedingsspanning, motorstroom, beginhoek en hoekconversie apart. Maak grafieken van de werkhoek tegen de tijd en bepaal per proef de gemiddelde stationaire hoek en standaarddeviatie over een onderbouwd gekozen tijdvenster.
+  + Herhaal de metingen minimaal drie keer per PWM-instelling. Noteer de PWM-waarde, voedingsspanning, motorstroom, beginhoek en hoekconversie apart. Maak grafieken van de werkhoek tegen de tijd en bepaal per proef de gemiddelde stationaire hoek en standaarddeviatie over een onderbouwd gekozen tijdvenster.
 
-+ Vergelijk de resultaten met de voorspellingen uit de voorbereiding. Bespreek eventuele afwijkingen en mogelijke oorzaken.
+  + Vergelijk de resultaten met de voorspellingen uit de voorbereiding. Bespreek eventuele afwijkingen en mogelijke oorzaken.
 
-+ Maak een fit op basis van de voorbereiding, waarom lukt dat (niet)?
+  + Maak een fit op basis van de voorbereiding, waarom lukt dat (niet)?
 
 ]
 
 
 #afronding(title: [Afronding])[
-+ Laat de meetresultaten controleren door de practicumbegeleider.
+  + Laat de meetresultaten controleren door de practicumbegeleider.
 
-+ Voeg alle grafieken toe aan je digitale labjournaal en geef iedere figuur een duidelijk onderschrift.
+  + Voeg alle grafieken toe aan je digitale labjournaal en geef iedere figuur een duidelijk onderschrift.
 
-+ Vul de sectie #strong[Resultaten en Discussie] aan. Beschrijf hierin de relatie tussen de Arduino-uitgang en de stationaire hoek en vergelijk de experimentele resultaten met het theoretische model.
+  + Vul de sectie #strong[Resultaten en Discussie] aan. Beschrijf hierin de relatie tussen de Arduino-uitgang en de stationaire hoek en vergelijk de experimentele resultaten met het theoretische model.
 
-+ Reflecteer op de beperkingen van een open-loop systeem en beschrijf waarom terugkoppeling in veel technische toepassingen gewenst is.
+  + Reflecteer op de beperkingen van een open-loop systeem en beschrijf waarom terugkoppeling in veel technische toepassingen gewenst is.
 
-+ Breek de opstelling af en ruim de werkplek op. Controleer of alle componenten compleet zijn en berg deze op in de daarvoor bestemde bakken.
+  + Breek de opstelling af en ruim de werkplek op. Controleer of alle componenten compleet zijn en berg deze op in de daarvoor bestemde bakken.
 ]
 
 #pagebreak(weak: true)
@@ -337,9 +336,8 @@ Werk de opdrachten in onderstaande volgorde uit. Open iedere sketch vanuit zijn 
 
 
 #figure(
-  [#include("Figuren/aeropendulum_schema.typ")],
+  [#include "Figuren/aeropendulum_schema.typ"],
   caption: [Elektrisch aansluitschema van de aeropendulumopstelling. De Arduino UNO R4 Minima leest de hoekpositie uit via de AS5600-sensor (I²C) en stuurt de elektromotor aan via de L298N H-brug (PWM). De motor wordt gevoed door een externe 12V-voeding. Alle componenten delen een gemeenschappelijke massa (GND).],
-
 ) #label("aero_pendulum_ol--fig:schema")
 
 
@@ -384,7 +382,7 @@ Daarnaast moeten de aangesloten apparaten een gemeenschappelijke elektrische ref
 
 Dit wordt een open-drain-configuratie genoemd. Hierdoor kunnen meerdere apparaten veilig dezelfde signaallijnen gebruiken.
 
-Bij de meeste microcontrollers (Arduino & Raspberry Pi Pico) zijn pull-upweerstanden geintegreerd binnen de PCB. Echter, extra pull-upweerstanden kan voor stabiliteit geen kwaad. Afhankelijk van de configuratie kunnen soms ook juist pull-downweerstanden nodig zijn. 
+Bij de meeste microcontrollers (Arduino & Raspberry Pi Pico) zijn pull-upweerstanden geintegreerd binnen de PCB. Echter, extra pull-upweerstanden kan voor stabiliteit geen kwaad. Afhankelijk van de configuratie kunnen soms ook juist pull-downweerstanden nodig zijn.
 
 #heading(level: 3, numbering: none)[Controller en targets]
 
@@ -412,9 +410,9 @@ Een hexadecimaal cijfer vertegenwoordigt vier bits. Het adres `0x40` komt bijvoo
 #footnote[`0x40` is een hexadecimaal getal (grondtal 16) en komt overeen met $64 = 4 dot 16^1 + 0 dot 16^0$ in het decimale stelsel en `1000000` in het binaire stelsel (7 bits).]
 .
 
-Op dezelfde bus 
+Op dezelfde bus
 #footnote[Een bus is een verzameling gedeelde elektrische verbindingen waarmee meerdere elektronische componenten kunnen communiceren. Bij I²C bestaat de communicatiebus uit twee signaallijnen: SDA (gegevens) en SCL (kloksignaal).]
- kunnen meerdere apparaten worden aangesloten, zolang hun adressen niet conflicteren. 
+kunnen meerdere apparaten worden aangesloten, zolang hun adressen niet conflicteren.
 
 #heading(level: 3, numbering: none)[Hoe verloopt de communicatie?]
 
@@ -478,28 +476,28 @@ Op de arm werken drie koppels:
 - Het zwaartekrachtsmoment.
 - Het dempende koppel door wrijving.
 
-Het motorkoppel schrijven we als $tau_m = l_T F_T$, waarbij $l_T$ de afstand tussen het draaipunt en de aangrijpingslijn van de stuwkracht is. Het zwaartekrachtsmoment is: $tau_g = -m g l sin(theta) $. Hierin is $l$ de afstand van het draaipunt tot het massamiddelpunt. We modelleren de wrijving als een krachtmoment dat evenredig is met de hoeksnelheid: $tau_w = -b dot(theta) $.
+Het motorkoppel schrijven we als $tau_m = l_T F_T$, waarbij $l_T$ de afstand tussen het draaipunt en de aangrijpingslijn van de stuwkracht is. Het zwaartekrachtsmoment is: $tau_g = -m g l sin(theta)$. Hierin is $l$ de afstand van het draaipunt tot het massamiddelpunt. We modelleren de wrijving als een krachtmoment dat evenredig is met de hoeksnelheid: $tau_w = -b dot(theta)$.
 
 De bewegingsvergelijking wordt daarmee:
 
-#math.equation(block: true,numbering: "(1)", $J dot.double(theta) = l_T F_T - b dot(theta) - m g l sin(theta)$)
+#math.equation(block: true, numbering: "(1)", $J dot.double(theta) = l_T F_T - b dot(theta) - m g l sin(theta)$)
 
 
 Of, na herschikken:
 
-#math.equation(block: true,numbering: "(1)", $J dot.double(theta) + b dot(theta) + m g l sin(theta)= l_T F_T $)
+#math.equation(block: true, numbering: "(1)", $J dot.double(theta) + b dot(theta) + m g l sin(theta)= l_T F_T$)
 
 
 === Relatie tussen PWM en stuwkracht
 
 We nemen aan dat de stuwkracht direct en lineair afhangt van de PWM-waarde $u$:
 
-#math.equation(block: true,numbering: "(1)", $ F_T = k_u u $) #footnote[De stuwkracht is in werkelijkheid een niet-lineaire functie van de PWM-waarde. Voor kleine afwijkingen rond het evenwicht kan deze relatie echter worden benaderd als lineair.].
+#math.equation(block: true, numbering: "(1)", $ F_T = k_u u $) #footnote[De stuwkracht is in werkelijkheid een niet-lineaire functie van de PWM-waarde. Voor kleine afwijkingen rond het evenwicht kan deze relatie echter worden benaderd als lineair.].
 
-Hierin is $k_u$ een evenredigheidsconstante. We defineren nu $A = l_T k_u $, zodat het motorkoppel kan worden geschreven als $tau_m = A u$.
+Hierin is $k_u$ een evenredigheidsconstante. We defineren nu $A = l_T k_u$, zodat het motorkoppel kan worden geschreven als $tau_m = A u$.
 Daarmee wordt de bewegingsvergelijking:
 
-#math.equation(block: true,numbering: "(1)", eqbox[$J dot.double(theta) + b dot(theta) + m g l sin(theta) = A u$])
+#math.equation(block: true, numbering: "(1)", eqbox[$J dot.double(theta) + b dot(theta) + m g l sin(theta) = A u$])
 
 Dit is een niet-lineaire differentiaalvergelijking van de tweede orde.
 
@@ -510,25 +508,17 @@ Bij open-loop-aansturing wordt de PWM-waarde $u$ ingesteld zonder terugkoppeling
 
 Als het systeem een stabiel evenwicht bereikt, verandert de hoek niet meer in de tijd. In deze stationaire toestand gelden:
 
-#math.equation(block: true, numbering: "(1)",
-  $ dot(theta) = 0, quad dot.double(theta) = 0 $
-)
+#math.equation(block: true, numbering: "(1)", $ dot(theta) = 0, quad dot.double(theta) = 0 $)
 
 De bewegingsvergelijking vereenvoudigt hierdoor tot:
 
-#math.equation(block: true, numbering: "(1)",
-  $ m g l sin(theta_0) = A u_0 $
-)
+#math.equation(block: true, numbering: "(1)", $ m g l sin(theta_0) = A u_0 $)
 
 Hierin is $theta_0$ de evenwichtshoek die hoort bij de ingestelde PWM-waarde $u_0$.
 
 Door de vergelijking op te lossen naar de evenwichtshoek vinden we:
 
-#math.equation(block: true, numbering: "(1)",
-  $ eqbox(
-    theta_0 = arcsin((A u_0)/(m g l))
-  ) $
-)
+#math.equation(block: true, numbering: "(1)", $ eqbox(theta_0 = arcsin((A u_0)/(m g l))) $)
 
 Deze uitdrukking beschrijft de evenwichtshoek op de tak $-pi/2 <= theta_0 <= pi/2$ ($-90° <= theta_0 <= 90°$). Een dergelijk evenwicht bestaat alleen wanneer:
 
@@ -536,9 +526,7 @@ $ abs(A u_0) <= m g l $
 
 Wanneer het motorkoppel groter wordt dan dit maximale zwaartekrachtsmoment,
 
-#math.equation(block: true, numbering: "(1)",
-  $ |A u_0| > m g l $
-)
+#math.equation(block: true, numbering: "(1)", $ |A u_0| > m g l $)
 
 kan de zwaartekracht het motorkoppel niet meer compenseren. Er bestaat dan geen statische evenwichtshoek meer. De arm blijft in de richting van het motorkoppel versnellen zolang de hoeksnelheid voldoende klein is.
 
