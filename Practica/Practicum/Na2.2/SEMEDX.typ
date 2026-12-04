@@ -220,7 +220,7 @@ Zet de EDX computer aan. Start Esprit1.9. Start programma RComm32 op (bureublad 
 
 + Selecteer de #strong[BSE-detector] en plaats de referentiestub (positie 9).
 
-+ Kies een passend #strong[acceleratievoltage] en stel de #strong[WD] in op $tilde.op$7,5 mm (herfocus tijdens Z-correcties).
++ Kies een passend #strong[acceleratievoltage] en stel de #strong[WD] in op $tilde.op$8-8,5 mm (herfocus tijdens Z-correcties).
 
 + Zoek een gebied met bolvormige deeltjes en stel scherp.
 

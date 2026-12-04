@@ -7,13 +7,13 @@
 
 #[
   #set list(marker: leerdoel-teken)
-  - De student kan, aan de hand van een zelfstandig opgesteld meetplan, een experiment uitvoeren met een fotovoltaïsche (PV) cel, waarbij de student de opstelling aansluit en de metingen uitvoert.
+  - De student is bekend met het gebruik van Classes en Methods in Python.
 
-  - De student kan de stroom-voltage karakteristiek (I-V curve) van zonnecellen uitleggen en bepalen.
+  - De student kan de stroom-voltage karakteristiek (I-V curve) van zonnecellen uitleggen en experimenteel bepalen.
 
-  - De student kan het maximale vermogen en de fill factor (FF) van een zonnecel bepalen.
+  - De student kan in Thonny een meetreeks programmeren en uitvoeren met een Raspberry Pi Pico.
 
-  - De student kan met een Raspberry Pi Pico, een DAC en een INA226 een meetreeks uitvoeren en de meetgrenzen van de elektronische belasting uitleggen.
+  - De student kan, aan de hand van een zonnecel, een eenvoudig experiment opzetten, uitvoeren en analyseren, en de resultaten in een labjournaal rapporteren.
 ]
 
 #v(1fr)
@@ -43,12 +43,13 @@ Zonnecellen spelen een steeds belangrijkere rol in de energietransitie, doordat 
 
 #voorbereiding(title: [Voorbereidingsopdracht 1])[
   + Bekijk de volgende voorbereidingsfilmpjes (#link("https://www.youtube.com/watch?v=xKxrkht7CpY")[video 1], #link("https://www.youtube.com/watch?v=4BX2mEQf09c&t=162s")[video 2] en #link("https://www.youtube.com/watch?v=IkVLQALtdQw")[video 3]).
+  + Maak de opdracht *classes.pfd* vanuit de DLO en voeg deze toe aan je labjournaal. Zorg ervoor dat je de code ook op je laptop hebt staan, dit wordt gecontroleerd.
 
   + Maak een meetplan voor bepalen van het vermogen van een zonnecel. #footnote[Zie Brightspace voor een korte uitleg over een meetplan.]. Formuleer het hoofddoel/onderzoeksvraag, geef een theoretische verwachting en maak een meetstrategie.
 
   + Maak een duidelijke opstelling voor het doormeten van een zonnecel.
 
-  + Bedenk voor jezelf al wat voor verdiepend onderzoek je wilt doen bij de zonnecel.
+  + Bedenk alvast wat je zou willen onderzoeken aan zonnecellen in serie of parallel.
 
 ]
 
@@ -68,9 +69,15 @@ Deze depletion zone bevat wel vaste, geïoniseerde donoren (positief) en accepto
   kind: image,
 ) #label("zonnecel--fig:PV_schematisch")
 
-Wanneer een externe belasting $R$ wordt aangesloten, ontstaan er een spanning $V$ en stroom $I$ waarvan de waarde afhankelijk is van de gekozen belasting $R$. Door $R$ te variëren kun je de stroomsterkte en spanning variëren en krijg je een volledige I-V-curve. Het maximale elektrische vermogen volgt uit #math.equation(block: true, numbering: none, $P = I V \,$) en het punt waarop dit vermogen maximaal is heet het #emph[maximum power point] ($P_(upright(m p p))$). In commerciële PV-systemen wordt dit punt automatisch gevolgd door de omvormer, die tevens de DC-uitgang omzet naar net-geschikte AC.
+#heading(level: 2, numbering: none)[Belasting en stroom-spanningskarakteristiek]
 
-De vorm van de I-V-curve wordt gekarakteriseerd met de #emph[fill factor] (FF): #math.equation(block: true, numbering: "(1)", $F F = frac(P_(upright(m p p)), V_(upright(o c)) I_(upright(s c))) times 100 % .$) Hierbij zijn $V_(upright(o c))$ de openklemspanning en $I_(upright(s c))$ de kortsluitstroom. De FF geeft aan hoe rechthoekig de I-V-curve is. Het rendement vereist daarnaast het optische vermogen dat daadwerkelijk op het actieve celoppervlak valt, $P_(upright(i n))$. Dit is niet het elektrische vermogen van de lamp: #math.equation(block: true, numbering: "(1)", $eta = P_(upright(m p p)) / P_(upright(i n)) times 100 % .$)
+De stroom-spanningskarakteristiek (I-V-curve) beschrijft bij een gegeven belichting en celtemperatuur de stroom $I$ die de zonnecel bij elke klemspanning $V$ kan leveren. Voor een ohmse belasting met weerstand $R$ geldt bovendien $V = I R$. De combinatie van spanning en stroom die aan beide verbanden voldoet, heet het werkpunt.
+
+Bij een grote belastingsweerstand ligt het werkpunt bij een hoge spanning en een kleine stroom. Bij een kleinere weerstand verschuift het werkpunt langs dezelfde curve naar een lagere spanning en een grotere stroom. Een verandering in belichting of celtemperatuur kan de curve zelf veranderen.
+
+De curve heeft twee kenmerkende eindpunten. Bij *open klem* is de stroomkring onderbroken en geldt $I = 0$. De klemspanning heet de openklemspanning $V_(upright(o c))$. Bij *kortsluiting* zijn de aansluitingen rechtstreeks verbonden en geldt $V = 0$. De stroom heet dan de kortsluitstroom $I_(upright(s c))$.
+
+#heading(level: 2, numbering: none)[Elektrisch model van de zonnecel]
 
 #figure(
   [
@@ -82,146 +89,243 @@ De vorm van de I-V-curve wordt gekarakteriseerd met de #emph[fill factor] (FF): 
 
 Het elektrisch gedrag van een zonnecel wordt doorgaans beschreven met het één-diode-model (Figuur~#ref(label("zonnecel--fig:zonnecel_schakeling"), supplement: none)). De fotostroom $I_(upright(p h))$ werkt als een spanningsonafhankelijke stroombron, terwijl de diode het spanningsafhankelijke recombinatiepad vormt. Uit de knooppuntvergelijking volgt: #math.equation(block: true, numbering: "(1)", $I = I_(upright(p h)) - I_D .$) De diodestroom wordt beschreven door de wet van Shockley#footnote[De benaming “de wet van Shockley'' verdient enige nuance. Hoewel William Shockley een belangrijke bijdrage leverde aan de halfgeleiderfysica, is hij later bekend geworden om zijn controversiële en onwetenschappelijke uitspraken over intelligentie en ras. Deze opvattingen staan haaks op de waarden van de academische gemeenschap. Om die reden kiezen sommige instellingen ervoor om de betreffende diodevergelijking neutraal te benoemen, bijvoorbeeld als de ideale diodevergelijking of de pn-overgangsvergelijking.]: #math.equation(block: true, numbering: "(1)", $I_D = I_0 (e^(frac(q V, n k T)) - 1) \,$) zodat de volledige I-V-relatie van de zonnecel wordt: #math.equation(block: true, numbering: "(1)", $I = I_(upright(p h)) - I_0 (e^(frac(q V, n k T)) - 1) .$)
 
-De twee uiterste punten van de I-V-curve volgen direct uit dit model. Bij $V = 0$ is de diodestroom verwaarloosbaar en geldt: #math.equation(block: true, numbering: none, $I_(upright(s c)) = I_(upright(p h)) .$) Bij $I = 0$ verkrijgt men de openklemspanning: #math.equation(block: true, numbering: "(1)", $V_(upright(o c)) = frac(n k T, q) ln(I_(upright(p h)) / I_0 + 1) .$)
-
-Door de belasting te variëren bemonsteren we de I-V-curve. In dit practicum doet een MOSFET dit elektronisch. Het bereik van de schakeling bepaalt hoe dicht we bij open klem en kortsluiting kunnen meten. Voor het rendement is bovendien een onafhankelijke meting van het invallende optische vermogen nodig.
-
 #block(
   breakable: false,
-)[Het bovenstaande ideale model verwaarloost serie- en lekweerstanden. Hierin zijn $I_0$ de verzadigingsstroom, $q$ de elementaire lading, $n$ de idealiteitsfactor, $k$ de constante van Boltzmann en $T$ de absolute temperatuur. Voor een module met $N_s$ identieke cellen in serie wordt de noemer in de exponent $n N_s k T$; pas de vergelijking dus niet zonder aanpassing op een module toe.]
+)[Het bovenstaande ideale model verwaarloost serie- en lekweerstanden. Hierin zijn $I_0$ de verzadigingsstroom, $q$ de elementaire lading, $n$ de idealiteitsfactor, $k$ de constante van Boltzmann en $T$ de absolute temperatuur. Voor een module met $N_s$ identieke cellen in serie wordt de noemer in de exponent $n N_s k T$.]
 
-#heading(level: 1, numbering: none)[Elektronische belasting en uitlezing]
+De twee uiterste punten van de I-V-curve volgen direct uit dit model. Bij $V = 0$ is de diodestroom in dit model nul en geldt: #math.equation(block: true, numbering: none, $I_(upright(s c)) = I_(upright(p h)) .$) Bij open klem is $I = 0$ en loopt de volledige fotostroom door de diode. Voor de openklemspanning geldt #math.equation(block: true, numbering: "(1)", $V_(upright(o c)) = frac(n k T, q) ln(I_(upright(p h)) / I_0 + 1) .$)
 
-De opstelling volgt PCB_schema_V1 (Figuur~#ref(<zonnecel--fig:pcb-overzicht>, supplement: none)). De meetmethode blijft hetzelfde: we variëren de belasting van de zonnecel en meten bij ieder werkpunt de spanning en stroom. De *MOSFET Q1 (IRLZ44N) vervult de rol van variabele belastingsweerstand*. Via de computer kunnen we deze belasting automatisch veranderen.
+#heading(level: 2, numbering: none)[Vermogen en maximum power point]
 
-#heading(level: 2, numbering: none)[De onderdelen en hun taak]
+Het elektrische vermogen dat de zonnecel aan de belasting levert, volgt bij ieder werkpunt uit #math.equation(block: true, numbering: none, $P = I V .$) De P-V-curve beschrijft dit vermogen als functie van de klemspanning.
 
-*Zonnecel — levert elektrische energie.* De lamp belicht de zonnecel. We onderzoeken hoeveel spanning, stroom en vermogen de cel kan leveren.
+Zowel bij open klem als bij kortsluiting is het geleverde vermogen nul, omdat één van de factoren nul is. Tussen deze eindpunten ligt een werkpunt waarbij het vermogen maximaal is. Dit heet het #emph[maximum power point], met spanning $V_(upright(m p p))$, stroom $I_(upright(m p p))$ en vermogen #math.equation(block: true, numbering: none, $P_(upright(m p p)) = V_(upright(m p p)) I_(upright(m p p)) .$) De bijbehorende belastingsweerstand is $R_(upright(m p p)) = V_(upright(m p p)) / I_(upright(m p p))$. In commerciële PV-systemen wordt dit werkpunt automatisch gevolgd door de omvormer.
 
-#heading(level: 3, numbering: none)[MOSFET Q1 — de elektronisch instelbare belasting]
+#heading(level: 2, numbering: none)[Fill factor en rendement]
 
-De IRLZ44N is een N-kanaal-MOSFET met drie aansluitingen: gate (G, pin 1), drain (D, pin 2) en source (S, pin 3). De gate is elektrisch geïsoleerd van het stroomvoerende kanaal. Het elektrische veld van de gate beïnvloedt de geleiding tussen drain en source. Hiervoor telt de spanning van de gate *ten opzichte van de source*:
+De #emph[fill factor] (FF) karakteriseert de vorm van de I-V-curve. Het product $V_(upright(o c)) I_(upright(s c))$ is de oppervlakte van de rechthoek die door de twee eindpunten wordt begrensd. De rechthoek met zijden $V_(upright(m p p))$ en $I_(upright(m p p))$ heeft een oppervlakte gelijk aan het maximale vermogen. De verhouding is #math.equation(block: true, numbering: "(1)", $F F = frac(P_(upright(m p p)), V_(upright(o c)) I_(upright(s c))) times 100 % .$) De FF geeft daarmee aan hoe rechthoekig de I-V-curve is.
 
-$ U_"GS" = U_"G" - U_"S" approx U_"G". $
+Het rendement vergelijkt het maximale elektrische vermogen met het optische vermogen dat op het actieve celoppervlak valt, $P_(upright(i n))$. Het rendement volgt uit #math.equation(block: true, numbering: "(1)", $eta = P_(upright(m p p)) / P_(upright(i n)) times 100 % .$)
 
-In onze schakeling ligt de source aan massa. De DAC-spanning is daardoor ongeveer gelijk aan $U_"GS"$. Na het opladen van de gatecapaciteit loopt er vrijwel geen stroom de gate in. De stroom van de zonnecel loopt via de drain en source; de DAC levert alleen de stuurspanning.
+#heading(level: 1, numbering: none)[Practicum I: handmatige meting]
 
-*Van vrijwel uit naar sterker geleidend.* Bij een kleine $U_"GS"$ geleidt de MOSFET nauwelijks. De zonnecel is dan vrijwel onbelast: de stroom is klein en de spanning ligt bij de openklemspanning. Boven de drempelspanning $U_"th"$ ontstaat een geleidend kanaal. Als we de gatespanning verder verhogen, kan de MOSFET meer stroom doorlaten. De belasting neemt toe en het werkpunt schuift langs de I-V-curve naar een grotere stroom en een lagere zonnecelspanning. De drempelspanning is dus niet de spanning waarbij de MOSFET al volledig geleidt.
+De materialen voor beide meetopstellingen staan in #link(<zonnecel-materialen>)[bijlage B].
 
-*Wanneer gedraagt hij zich als een weerstand?* Voor een vaste gatespanning en een kleine drain-sourcespanning is de stroom ongeveer evenredig met $U_"DS"$. Dit heet het ohmse gebied. Een eenvoudig MOSFET-model geeft daar:
+#opdracht(title: [Opdracht 0 — Opstelling en controle])[
+  + Plaats de zonnecel in de meetopstelling en zorg voor
+    een zo homogeen mogelijke belichting. Controleer dit
+    door de lichtintensiteit op verschillende posities
+    te meten.
+  + Meet de volledige $I$-$V$-karakteristiek door de
+    belasting systematisch te variëren. Registreer
+    minimaal 10 meetpunten met voor elk meetpunt de
+    spanning $V$, stroom $I$ en belastingsweerstand $R$.
 
-$ I_D approx beta ((U_"GS" - U_"th") U_"DS" - U_"DS"^2 / 2), $
+  + Maak de $I$-$V$- en $P$-$V$-curve.
 
-met $U_"GS" > U_"th"$ en $0 <= U_"DS" < U_"GS" - U_"th"$. Hierin is $I_D$ de drainstroom en $beta$ een parameter die de sterkte van het kanaal beschrijft, in A/V². Als $U_"DS"$ veel kleiner is dan $U_"GS" - U_"th"$, mogen we de kwadratische term verwaarlozen. Dan volgt:
+  + Bepaal uit deze curves:
+    - De kortsluitstroom $I_"sc"$ en openklemspanning
+      $V_"oc"$ inclusief onzekerheden.
+    - Het maximum power point
+      ($P_"mpp"$, $V_"mpp"$, $I_"mpp"$ en $R_"mpp"$).
+]
 
-$ R_"MOSFET" = U_"DS" / I_D approx 1 / (beta (U_"GS" - U_"th")). $
 
-Deze benadering laat zien waarom een hogere gatespanning een kleinere weerstand geeft. Het model verklaart het principe; het is geen nauwkeurige kalibratieformule voor onze vermogens-MOSFET.
 
-*Tijdens de sweep is hij niet overal ohms.* Bij een grotere $U_"DS"$ kan de MOSFET in het verzadigingsgebied werken. De stroom hangt dan vooral af van de gatespanning en minder sterk van $U_"DS"$. Hij blijft bruikbaar als regelbare belasting, maar gedraagt zich daar niet als een gewone vaste weerstand. Het werkpunt wordt steeds bepaald door de zonnecel en de MOSFET samen.
 
-*De effectieve belasting uit de meting.* Bij ieder werkpunt met $I > 0$ berekenen we:
+#pagebreak()
 
-$ R_"eff" = U_"PV" / I. $
+#heading(level: 1, numbering: none)[Van handmatige naar automatische I-V-meting]
 
-Dit is de weerstand die een gewone belastingsweerstand op dat ene werkpunt zou moeten hebben. Hij omvat de MOSFET, shunt en bedrading. Verwaarlozen we de draadweerstand, dan geldt $U_"PV" = U_"DS" + I R_"shunt"$ en dus $R_"eff" = U_"DS" / I + R_"shunt"$. Deze verhouding is geen constante materiaaleigenschap en ook niet de helling van de I-V-curve.
+In practicum I belicht je de zonnecel met een lamp. Je stelt de belastingsweerstand in, leest de stroom door de belasting en de spanning over de cel af en noteert het meetpaar. Voor het volgende punt op de I-V-curve herhaal je deze handelingen bij een andere weerstand. De automatische opstelling voert dezelfde meetcyclus uit. De lamp en de zonnecel vervullen dezelfde rol als in practicum I. De veranderingen zitten in de belasting, de meters en de bediening.
 
-Bijvoorbeeld: bij $U_"PV" = 4 "V"$ en $I = 0.10 "A"$ is de effectieve belasting $40 "Ω"$ en het geleverde vermogen $0.40 "W"$. Door de DAC-code te veranderen vinden we andere werkpunten. Gelijke stappen in code geven geen gelijke stappen in weerstand. We bepalen de weerstand daarom uit de gemeten spanning en stroom. Zo blijft de analyse met I-V-, P-V- en P-R-curven dezelfde als bij het practicum met een handmatig ingestelde weerstand.
+#heading(level: 2, numbering: none)[Van instelbare weerstand naar MOSFET]
 
-*MCP4725 (DAC) — maakt de stuurspanning.* De DAC zet een getal om in een spanning op de gate van de MOSFET. Zo veranderen we de belasting met de computer.
+In de handmatige opstelling bepaalt de instelbare weerstand hoeveel
+stroom de belichte zonnecel levert. In de automatische opstelling
+wordt deze weerstand vervangen door een MOSFET (type IRLZ44N).
+De belastingsstroom loopt door het kanaal tussen de drain en de source.
+De derde aansluiting, de gate, bepaalt in welke mate dit kanaal geleidt.
 
-*INA226 — meet spanning en stroom.* Deze module meet de zonnecelspanning. De stroom bepaalt hij uit de spanning over een kleine meetweerstand op de module: de shunt.
+De source is verbonden met de minpool van de zonnecel en met massa.
+De spanning op de gate ten opzichte van massa is daardoor gelijk aan
+de gate-sourcespanning $U_"GS"$.
 
-*Raspberry Pi Pico — voert de opdrachten uit.* De Pico stelt de DAC in en leest de INA226 uit. Hij communiceert met beide modules via twee signaaldraden, SDA en SCL. Deze verbinding heet I²C.
+#linebreak()
 
-*Computer — bestuurt en bewaart.* Het meetprogramma kiest de instellingen, ontvangt de meetwaarden via USB en maakt de grafieken.
+Bij een gatespanning van nul geleidt de MOSFET vrijwel niet.
+De zonnecel levert dan vrijwel geen stroom en de klemspanning ligt
+dicht bij de openklemspanning. Wanneer de gatespanning toeneemt en
+de MOSFET sterker gaat geleiden, neemt de stroom toe en daalt de
+klemspanning. Zo verschuift het werkpunt langs de I-V-curve.
 
-*PCB — verbindt de onderdelen.* De printsporen vervangen losse draden. R1 en R2 helpen de I²C-communicatie; de condensatoren houden de modulevoedingen stabiel.
+De belastingsstroom wordt geleverd door de zonnecel. De gate stuurt
+de geleiding van de MOSFET, maar voert in stationaire toestand
+vrijwel geen stroom.
 
-De computer laat dus via de Pico en DAC de MOSFET-belasting variëren, terwijl de INA226 bij iedere instelling spanning en stroom meet.
+#linebreak()
 
-#heading(level: 2, numbering: none)[Van DAC-code naar werkpunt]
+Door de gatespanning te variëren, verandert de effectieve
+belastingsweerstand die de zonnecel ziet. Voor $I > 0$ geldt:
 
-De MCP4725 is een 12-bit digitaal-analoogomzetter. Voor code $d$ geldt idealiter:
+$ R_"eff" = U_"PV" / I $
 
-$ U_"DAC" = d / 4096 U_"DD", quad d in {0, 1, dots, 4095}. $
+Hierbij is $U_"PV"$ de klemspanning van de zonnecel en $I$ de
+geleverde stroom. Naarmate de MOSFET sterker geleidt, wordt de
+effectieve belastingsweerstand kleiner. Let op, de MOSFET gedraagt zich niet als een Ohmse weerstand: je zult het precieze gedrag moeten afleiden uit het respons van de zonnecel.
 
-De voedingsspanning is ook de referentiespanning. De DAC wordt volgens het schema gevoed met 3,3 V. Bij deze voeding is één stap ongeveer 0,806 mV; de hoogste code geeft iets minder dan de voedingsspanning. Schrijf tijdens een meetreeks alleen het DAC-register, niet telkens het EEPROM. De DAC kan bij inschakelen een opgeslagen instelling herstellen: controleer de starttoestand voordat de zonnecel wordt aangesloten.
+#heading(level: 2, numbering: none)[Van handbediening naar gatespanning — de MCP4725]
 
-De DAC-code bepaalt dus de gatespanning; de effectieve belasting volgt uit het gemeten werkpunt. Om rechtstreeks een gewenste weerstand in ohm in te stellen, zou de software de code telkens moeten bijregelen op basis van $U_"PV" / I$. In dit practicum doorlopen we codes en meten we de bijbehorende werkpunten.
+De computer geeft een gewenste instelling door als getal. De MCP4725 is een digitaal-analoogomzetter (DAC) die van dat getal een spanning maakt. Zijn uitgang is rechtstreeks verbonden met de gate van Q1. Bij een voedingsspanning van 3,3 V geeft de 12-bits DAC voor een code $d$ tussen 0 en 4095 idealiter
 
-#heading(level: 2, numbering: none)[Stroom en spanning meten]
+$ U_"GS" approx U_"DAC" = d / 4096 dot 3.3 "V". $
 
-De INA226 meet het verschil tussen IN+ en IN− over een shunt, en afzonderlijk de spanning op VBUS ten opzichte van GND:
+Gelijke stappen in code geven dus gelijke stappen in gatespanning. Hoeveel de stroom daarbij verandert, hangt af van de geleiding van Q1 én van de karakteristiek van de zonnecel. De effectieve belastingsweerstand volgt daarom uit het gemeten werkpunt. Bij 4 V en 0,10 A is die bijvoorbeeld 40 Ω.
 
-$ U_"shunt" = U_"IN+" - U_"IN−", quad I = U_"shunt" / R_"shunt". $
+#heading(level: 2, numbering: none)[Van twee meters naar één meetmodule — de INA226]
 
-Gebruik de werkelijke shuntwaarde van de INA226-module. De shunt zit op deze module en is niet een losse weerstand van 4,7 Ω op de basisprint. Voor uitlezing van het stroom- en vermogensregister moet de software de INA226 passend kalibreren. Bij berekening uit de ruwe shuntspanning is de juiste shuntwaarde eveneens noodzakelijk. De busspanning wordt onafhankelijk daarvan gemeten.
+De INA226 neemt beide metingen over. Voor de stroommeting loopt de stroom van PV+ via een kleine, bekende weerstand op de module (de shunt) naar de drain van Q1. Via de source keert de stroom terug naar PV−. De module meet de spanningsval over de shunt tussen IN+ en IN−. Voor de stroom geldt
 
-Het shuntmeetbereik is ongeveer ±81,92 mV. De shunt moet dus voldoen aan $I_"max" R_"shunt" < 81.92 "mV"$, met marge. Controleer ook de dissipatie $I^2 R_"shunt"$.
+$ I = (U_"IN+" - U_"IN−") / R_"shunt". $
+
+Voor de spanningsmeting heeft de module een aparte ingang, VBUS. In deze opstelling is VBUS samen met IN+ verbonden met PV+, terwijl GND aan PV− ligt. De busspanning is dan precies de spanning die de voltmeter in practicum I over de cel aangaf. Een juiste stroomwaarde vereist de shuntwaarde van de gebruikte module. De pinverbindingen staan in #link(<zonnecel-pinnen>)[bijlage A].
+
+#heading(level: 2, numbering: none)[Van aflezen en noteren naar besturing met de Pico]
+
+Het meetprogramma draait op de Raspberry Pi Pico. De Pico stuurt de DAC-code naar de MCP4725 en leest vervolgens de INA226 uit. Beide modules delen dezelfde I²C-verbinding met een datalijn (SDA) en een kloklijn (SCL). Elke module heeft een eigen adres. De Pico schrijft de meetreeks naar een bestand. Via USB kun je in Thonny waarden bekijken en het bestand naar de computer kopiëren.
+
+#linebreak()
+
+De printplaat (PCB) verbindt de onderdelen volgens @zonnecel--fig:pcb. De Pico levert 3,3 V aan de modules. R1 en R2 trekken de I²C-lijnen naar deze voedingsspanning wanneer de lijnen vrij zijn. C1 en C2 stabiliseren de voeding bij de modules.
 
 #figure(
   [#include "Figuren/Zonnecel_mosfet.typ"],
-  caption: [Schakeling voor het meten van de stroom-spanningskarakteristiek van een zonnepaneel. De Raspberry Pi Pico regelt via de MCP4725-DAC en MOSFET de belasting, terwijl de INA226 de stroomsterkte en spanning meet. Pull-upweerstanden zorgen voor een betrouwbare I²C-communicatie en ontkoppelcondensatoren stabiliseren de voedingsspanning.],
+  caption: [Automatische meetopstelling. De belastingsstroom loopt van de zonnecel via de shunt en Q1 terug naar de cel. De Pico stuurt Q1 aan via de DAC en leest spanning en stroom uit via de INA226.],
 ) <zonnecel--fig:pcb>
 
+#heading(level: 2, numbering: none)[Van één werkpunt naar een meetreeks]
 
-Het vermogenspad loopt van SC1 (PV+) via de shunt op de INA226-module naar de drain van Q1 (pin 2). De source (pin 3) en PV− zijn verbonden met GND. Bij een INA226-module waarvan VBUS met IN+ aan PV+ is verbonden geldt $U_"GS" approx U_"DAC"$, $U_"PV" = U_"BUS"$ en $P_"PV" = U_"PV" I$. Er hoeft dan geen shuntspanning bij de busspanning te worden opgeteld. Het nieuwe schema tekent de module als connector J2, zonder interne schakeling: controleer deze VBUS-verbinding op de gebruikte module.
+Voor het eerste werkpunt zet de software de DAC op nul. De DAC kan bij inschakelen een opgeslagen instelling herstellen. Daarom hoort de controle van de startspanning vóór het aansluiten van de cel. Bij iedere volgende stap stelt de Pico de nieuwe DAC-code in. Eerst stabiliseert het werkpunt, daarna is tijd nodig voor een volledige nieuwe meting van de INA226. Die tijd hangt af van de conversietijd en de ingestelde middeling. Pas dan horen de opgeslagen spanning en stroom bij de nieuwe code. Na afloop of bij afbreken gaat de DAC terug naar nul.
 
-De DAC-uitgang op J1 is rechtstreeks met de gate van Q1 verbonden. Er is geen opamp of afzonderlijke stroomregelkring getekend. De DAC-code stelt dus de gate aan; de gemeten stroom is het resultaat van de zonnecel en de belasting samen.
-
-#heading(level: 2, numbering: none)[Aansluitingen en voeding]
-
-De Pico voedt de modules via 3V3 (pin 36). Alle GND-aansluitingen delen dezelfde massa. C1 en C2 zijn ontkoppelcondensatoren van elk 100 nF. De I²C-bus gebruikt GPIO20 voor SDA (pin 26) en GPIO21 voor SCL (pin 27). R1 en R2 zijn pull-upweerstanden van 4,7 kΩ naar 3,3 V; het zijn geen belastingsweerstanden. Configureer deze GPIO's in de meetsoftware en controleer de I²C-adressen van beide modules.
-
-*Schemacontrole:* vergelijk de bestukte print met PCB_schema_V1. Controleer het gemonteerde MOSFET-type, de shuntwaarde en de pinfuncties van J1 en J2. Meet spanningsloos de verbindingen na, waaronder source, PV− en GND. De connectornaam “MPC4725DAC” in de afbeelding bedoelt de *MCP4725*.
-
-De meetgrens van 36 V van de INA226 is geen grens voor de volledige PCB: die hangt af van alle onderdelen. Gebruik uitsluitend de vrijgegeven meetgrenzen van de opstelling.
-
-#heading(level: 2, numbering: none)[Meetbereik en meetvolgorde]
-
-Bij een uitgeschakelde MOSFET meet je bij benadering open klem. Bij maximale geleiding blijven de weerstand van de MOSFET, shunt en bedrading aanwezig: een hoge DAC-code garandeert geen echte kortsluiting. De gate wordt hier tot maximaal ongeveer 3,3 V aangestuurd. Voor de IRLZ44N is de lage aan-weerstand in de datasheet gespecificeerd bij hogere gatespanningen (vanaf 4 V); volledige geleiding bij 3,3 V is dus niet gegarandeerd. De drempelspanning betekent alleen dat de transistor begint te geleiden. Beoordeel dit aan de gemeten spanning, niet alleen aan de code.
-
-De MOSFET dissipeert $P_"MOSFET" = U_"DS" I$. Controleer voor de gekozen MOSFET de toelaatbare combinatie van spanning en stroom bij continue belasting (DC safe operating area) en de koeling. Alleen het maximale nominale vermogen controleren is onvoldoende.
-
-De meetsoftware voert steeds dezelfde cyclus uit: stel de DAC-code in, laat het werkpunt stabiliseren, wacht op een volledige nieuwe INA226-meting en sla de waarden op. Houd rekening met conversietijden en ingestelde middeling; direct uitlezen kan nog een oude waarde opleveren. Zet de DAC na afloop en bij een afgebroken meting terug naar nul.
-
-#figure(
-  image("Figuren/PCB_schema_V1.png", width: 100%),
-  caption: [PCB_schema_V1: Raspberry Pi Pico, DAC op J1, INA226-module op J2, IRLZ44N-belasting. De overige meetkanalen worden hier niet gebruikt. De interne schakelingen van de modules zijn niet getekend.],
-) <zonnecel--fig:pcb-overzicht>
+De opeenvolgende meetparen vormen de I-V-curve. Bij de hoogste toegestane code kunnen de MOSFET, shunt en bedrading nog een merkbare spanningsval veroorzaken. De maximale gatespanning is hier circa 3,3 V, zodat de resterende klemspanning bepaalt hoe dicht het laatste werkpunt bij kortsluiting ligt. De vrijgegeven meetgrenzen houden onder meer rekening met het shuntmeetbereik (circa ±81,92 mV), de koeling en de toegestane combinatie van spanning en stroom door de MOSFET bij continue belasting. Het vermogen dat Q1 daarbij in warmte omzet is $P_"Q1" = U_"DS" I$.
 
 #pagebreak(weak: true)
 
-#heading(level: 1, numbering: none)[Practicum]
+#heading(level: 1, numbering: none)[Practicum II: Automatisering van de meting]
 
 
-#opdracht(title: [Opdracht 1 — Opstelling en controle])[
-  + Noteer het MOSFET-type, de shuntwaarde, DAC-voeding, I²C-adressen en de door de begeleider opgegeven meetgrenzen. Vergelijk de aansluitingen met het schema: VBUS en IN+ aan PV+, IN− aan drain en source aan GND/PV−. Laat afwijkingen eerst door de begeleider controleren.
-  + Begin met DAC-code nul en controleer spanning en stroom. Vergelijk de spanning met een multimeter. Test vervolgens enkele kleine stappen en controleer de stroomrichting en de reactie van het werkpunt.
-  + Richt de lamp zo dat de cel zo homogeen mogelijk wordt belicht. Noteer afstand, hoek en actief oppervlak. Houd deze omstandigheden tijdens een meetreeks constant en laat de lamp eerst stabiliseren.
-  + Meet, indien geschikte apparatuur beschikbaar is, de instraling in het midden en bij de randen. Een luxmeting alleen is geen meting van optisch vermogen in W/m².
+De opstelling is al opgebouwd. De schakelschema’s in #link(<zonnecel-schemas>)[bijlage C] laten zien hoe de belasting en de meetmodule zijn aangesloten. Ook de software is verdeeld in onderdelen met elk een eigen taak. Een *module* is hier een Python-bestand waarvan je code kunt gebruiken via een `import`. De modules `mcp4725.py` en `ina226.py` regelen het contact met respectievelijk de DAC en de sensor. De module `zonnecel.py` combineert beide om één werkpunt te meten. De module `datalogger.py` schrijft de resultaten naar een CSV-bestand. Voor een voorbeeld van een class en het aanroepen van een methode, zie #link(<zonnecel-classes>)[bijlage E]. In je eigen `main.py` bepaal je de volgorde: welke werkpunten je meet, wat je toont en wat je bewaart.
+
+#include "Figuren/zonnecel_software_architectuur.typ"
+
+
+#opdracht(title: [Opdracht 0 — Zet de modules op de Pico])[
+  + Plug de sensor bij uitgeschakelde voeding in. Verbind de Pico via USB met de computer. Kies in Thonny de interpreter *MicroPython (Raspberry Pi Pico)* en selecteer de poort van je Pico.
+  + Open het bestandsoverzicht via *Beeld → Bestanden*. Open op de computer de map `Raspberry Pi`. Selecteer uitsluitend `mcp4725.py`, `ina226.py`, `zonnecel.py` en `datalogger.py`. Upload deze vier bestanden via het contextmenu naar de hoofdmap van de Pico.
+  + Kies *Bestand → Nieuw* en sla het lege bestand via *Opslaan als → Raspberry Pi Pico* op als `main.py`, naast de vier modules. Controleer in het bestandsoverzicht van de Pico of je alle vijf bestanden ziet.
 ]
 
-#opdracht(title: [Opdracht 2 — Een automatische meetreeks])[
-  + Maak een eerste sweep vanaf code nul binnen de vrijgegeven grenzen. Bewaar per punt de tijd, DAC-code, busspanning, shuntspanning, berekende stroom en zonnecelspanning. Noteer ook de conversietijd, middeling en wachttijd.
-  + Bekijk de I-V-curve tijdens een proefmeting. Verzamel minimaal 20 bruikbare, verschillende werkpunten en voeg extra punten toe rond de knik en het vermogensmaximum. Veel codes kunnen vrijwel hetzelfde werkpunt geven.
-  + Herhaal de sweep in omgekeerde richting. Onderzoek verschillen door opwarming, veranderende belichting of onvoldoende wachttijd. Bewaar herhalingen voor de onzekerheidsanalyse.
-  + Controleer hoe dicht je werkelijk bij $I = 0$ en $U_"PV" = 0$ komt. Leg vast welk deel van de curve buiten het meetbereik blijft. Zet de DAC na afloop op nul.
+#opdracht(title: [Opdracht 1 — Initialisatie en eerste meting])[
+  + *Initialiseer de opstelling.* Zet het eerste codeblok in je lege `main.py` op de Pico. Controleer de voedingsspanning en de shuntwaarde voor jouw opstelling.
+  + *Meet één werkpunt.* Belicht de cel zoals bij de handmatige meting. Voeg het tweede codeblok onder de initialisatie toe en voer `main.py` opnieuw uit. Bij DAC-code nul is de cel vrijwel onbelast. Noteer de gemeten spanning en stroom bij verschillende DAC-waarden. De DAC-waarden lopen van 0 tot 4095.
 ]
 
-#pagebreak(weak: true)
-#opdracht(title: [Opdracht 3 — Analyse])[
-  + Plot de I-V-curve met eenheden en meetonzekerheden. Bepaal de openklemspanning en kortsluitstroom uit metingen nabij de eindpunten. Gebruik een lokale extrapolatie alleen als de meetpunten dit ondersteunen; vermeld de methode en onzekerheid. Noem een niet bereikbaar eindpunt geen directe meting.
-  + Bereken per meetpunt $P = U_"PV" I$ en maak de P-V-curve. Bepaal $P_"mpp"$, $U_"mpp"$ en $I_"mpp"$. Verfijn de sweep rond het maximum en bespreek de invloed van de stapgrootte.
-  + Bereken de fill factor als beide eindpunten voldoende betrouwbaar bekend zijn. Bespreek de invloed van shuntkalibratie, herhaalbaarheid en eventuele extrapolatie. De fill factor is niet het rendement.
-  + Bepaal alleen bij een gekalibreerde instralingsmeting het rendement. Bij homogene instraling $E$ in W/m² en actief oppervlak $A$ geldt $P_"in" = E A$. Zonder die meting rapporteer je dat het rendement niet bepaald kan worden.
-  + Bereken $R_"eff" = U_"PV" / I$ voor punten met voldoende grote stroom. Plot deze effectieve belasting tegen de DAC-code en maak een P-R-curve. Leg uit hoe de computer de variabele belasting instelt en waarom gelijke stappen in DAC-code geen gelijke stappen in weerstand geven. Bereken bij open klem geen weerstand door te delen door een stroom die binnen de meetonzekerheid nul is.
+#jupytercode([main.py — Initialisatie])[
+  ```python
+  from machine import Pin, SoftI2C
+  import time
+
+  from mcp4725 import ...
+  from ina226 import ...
+  from zonnecel import ...
+  from datalogger import ...
+
+  # Initialisatie hardware
+  i2c = SoftI2C(
+      sda=Pin(20),
+      scl=Pin(21),
+      freq=100_000
+  )
+
+  dac = MCP4725(i2c, voeding=3.0)
+  ina = INA226(i2c, r_shunt=0.115)
+  meettijd = 0.05
+
+  cel = Zonnecel(dac, ina,meettijd=meettijd)
+  cel.reset()
+  time.sleep(1)
+  ```
 ]
 
-#opdracht(title: [Opdracht 4 — Verdiepend onderzoek])[
-  + Schrijf een kort meetplan van maximaal tien regels voor de invloed van bijvoorbeeld invalshoek, afstand of gedeeltelijke beschaduwing. Kies één variabele en benoem welke omstandigheden je constant houdt.
-  + Voer het onderzoek uit met herhaalde I-V- en P-V-metingen. Vergelijk de maxima en, waar betrouwbaar bepaalbaar, de eindpunten en fill factors. Onderbouw de conclusie met onzekerheden.
+#jupytercode([main.py — Eén werkpunt bij DAC-code nul])[
+  ```python
+  DAC_waarde = 0
+  U_dac, U, I, P = cel.meet_werkpunt(DAC_waarde)
+  print("Klemspanning (V):", U)
+  print("Stroom (A):", I)
+  ```
+]
+
+#opdracht(title: [Opdracht 2 — Programmeer en bewaar de meetreeks])[
+  + *De meetlus.* Schrijf een `for`-loop voor het doen van een volledige U-I curve.  Zet de lus in een `try`-blok en roep in `finally` de methode `cel.reset()` aan. Zo keert de belasting ook bij afbreken terug naar nul.
+  + *De efficiente meetlus.* Omdat de `for-loop` veel overbodige metingen doet, gebruiken wij de `range` functie, vul deze in voor het juiste meetbereik.
+  + *Datalogger.* Maak vóór de lus een `DataLogger` met een eigen bestandsnaam en kolomnamen, zie codeblock. Start de logger vóór de eerste meting met `logger.start()`. Schrijf in elke stap de DAC-code en de vier waarden weg met `logger.log(...)`. Sluit het bestand in het `finally`-blok met `logger.stop()`.
+  + *Analyse.* Kopieer de CSV via het bestandsoverzicht van Thonny van de Pico naar je analysemap op de computer. Bekijk de kolomnamen en een gegevensregel en lees het bestand daar met pandas in. Zie #link(<zonnecel-csv>)[bijlage D] voor een voorbeeld.
+]
+
+#jupytercode([MicroPython — De (efficiente) meetlus])[
+  ```python
+  BESTANDSNAAM = ...  # Kies een eigen naam voor het CSV-bestand.
+  logger = DataLogger(BESTANDSNAAM,["DAC", "U_DAC_V", "U_V", "I_mA", "P_W"])
+  logger.start()
+
+  stap_dac = ... 
+  ondergrens = ...
+  bovengrens = ...
+  try:
+      for ... in ...:
+          # Roep de meting aan.
+          # Print de gemeten DAC-waarde, spanning en stroom.
+  finally:
+      try:
+          cel.reset()
+  ```
+]
+
+#jupytercode([MicroPython — Datalogger])[
+  ```python
+  BESTANDSNAAM = ...  # Kies een eigen naam voor het CSV-bestand.
+  logger = DataLogger(BESTANDSNAAM,["DAC", "U_DAC_V", "U_V", "I_mA", "P_W"])
+  logger.start()
+
+  try:
+      for ... in ...:
+          # Roep de meting aan.
+          # Print de gemeten DAC-waarde, spanning en stroom.
+
+          logger.log(waarde, U_dac, U, 1000 * I, P)  # I_mA
+  finally:
+      try:
+          cel.reset()
+      finally:
+          logger.stop()
+  ```
+]
+
+#opdracht(title: [Opdracht 3 — Herhaalmetingen en analyse van de zonnecel])[
+  + *Meet minstens drie reeksen.* Kies met een proefmeting minstens 50 verschillende werkpunten, met extra punten rond de knik. Gebruik daarna voor elke reeks dezelfde DAC-codes, volgorde en wachttijd. Houd de belichting gelijk en sla elke reeks apart op.
+  + *Bepaal de gemiddelde reeks en de meetonzekerheid.* Bereken voor elk meetpaar het vermogen $P = U I$ met de stroom in mili ampère. Groepeer de herhalingen per DAC-code. Bereken voor $U$, $I$ en $P$ telkens het gemiddelde, de standaardafwijking $s$ en de standaardfout van het gemiddelde $s / sqrt(n)$, met $n$ het aantal herhalingen. Geef aan welke onzekerheid je foutbalken weergeven. Bespreek ook één mogelijke systematische fout die door middelen blijft bestaan.
+  + *Maak de I-U-curve en pas een fit toe.* Zet de gemiddelde stroom uit tegen de gemiddelde spanning, met foutbalken. Fit het één-diodemodel $I(U) = I_"ph" - I_0 (exp(U/a) - 1)$ aan de gemiddelde reeks, bijvoorbeeld met `scipy.optimize.curve_fit`. Rapporteer de drie fitparameters met eenheden. Teken de fit als lijn en de handmatige meting uit practicum I als losse punten. Waar komen ze binnen de meetonzekerheid overeen?
+  + *Bepaal de eindpunten.* Bepaal de kortsluitstroom $I_"sc"$ bij $U = 0$ en de openklemspanning $U_"oc"$ bij $I = 0$. Markeer beide op de I-U-curve. Geef per waarde aan of je het eindpunt hebt gemeten of met de fit hebt geschat. Ligt het buiten het meetbereik, vermeld dan hoe ver je extrapoleert en hoe betrouwbaar die schatting is.
+  + *Maak de P-U-curve en bepaal het maximale vermogenspunt.* Zet het gemiddelde vermogen met foutbalken uit tegen de gemiddelde spanning. Teken ook $P(U) = U I_"fit"(U)$. Zoek het maximum van deze curve binnen het gemeten spanningsbereik en markeer het in de grafiek. Rapporteer $U_"mpp"$, $I_"mpp"$ en $P_"mpp"$ met eenheden. Vergelijk met het grootste gemiddelde vermogen uit de metingen.
+]
+
+#opdracht(title: [Eindopdracht — Zonnecellen in serie of parallel])[
+  Onderzoek welk effect het heeft als je meerdere zonnecellen in serie of parallel schakelt. Kies zelf welke schakeling je onderzoekt of vergelijk beide.
+
+  + Formuleer een onderzoeksvraag en leg uit wat je verwacht. Je kunt bijvoorbeeld kijken naar de vorm van de I-V-curve of naar het maximale vermogen dat de combinatie levert.
+  + Ontwerp en voer je eigen meting uit. Kies een referentie waarmee je het effect zichtbaar kunt maken, bijvoorbeeld één zonnecel onder dezelfde belichting.
+  + Beantwoord je onderzoeksvraag met je meetresultaten. Bespreek of het gevonden verschil overeenkomt met je verwachting en hoe de meetonzekerheid je conclusie beïnvloedt.
 ]
 
 #afronding(title: [Afronding])[
@@ -233,72 +337,65 @@ De meetsoftware voert steeds dezelfde cyclus uit: stel de DAC-code in, laat het 
 
 #pagebreak(weak: true)
 
-#heading(level: 1, numbering: none)[Bijlage A — Pinverbindingen]
+#let bijlagetabel(columns: auto, ..inhoud) = table(
+  columns: columns,
+  stroke: none,
+  inset: (x: 5pt, y: 4pt),
+  table.hline(stroke: 0.9pt),
+  table.hline(y: 1, stroke: 0.45pt),
+  ..inhoud,
+  table.hline(stroke: 0.9pt),
+)
+
+#heading(level: 1, numbering: none)[Bijlage A — Pinverbindingen] <zonnecel-pinnen>
 
 De nummers bij J1 en J2 zijn connectorpinnen uit PCB_schema_V1, niet de pinnummers van de losse IC’s. Controleer bij een andere module de opschriften en pinvolgorde. De Pico-kolom noemt de fysieke headerpin en waar nodig het GPIO-nummer.
 
 #{
-set text(size: 9pt)
-set par(leading: 0.55em)
-table(
-columns: (1.05fr, 1.15fr, 1.35fr),
-inset: 5pt,
-stroke: 0.4pt + luma(180),
-fill: (x, y) => if y == 0 { luma(235) } else { none },
-table.header([*Van / aansluiting*], [*Naar / aansluiting*], [*Functie*]),
-[Pico pin 36 (3V3)], [J1-1 (VDD), J2-8 (VCC)], [Voeding van beide modules: 3,3 V.],
-[Pico GND (bijv. pin 38)], [J1-2, J1-5, J2-7, Q1-3 en PV−], [Gemeenschappelijke massa; J1-5 is A0.],
-[Pico pin 26 (GPIO20)], [J1-4 (SDA), J2-6 (SDA)], [I²C-data; GPIO20 is niet fysieke pin 20.],
-[Pico pin 27 (GPIO21)], [J1-3 (SCL), J2-5 (SCL)], [I²C-klok.],
-[J1-6 (DAC OUT)], [Q1 pin 1 (gate)], [Analoge stuurspanning voor de belasting.],
-[PV+ (zonnecel)], [J2-1 (IN+) en J2-3 (VBS)], [Positieve stroomingang en busspanningsmeting.],
-[J2-2 (IN−)], [Q1 pin 2 (drain)], [Stroompad na de shunt op de module.],
-[Q1 pin 3 (source)], [GND / PV−], [Retour van de belastingsstroom.],
-[J2-4 (ALE / ALERT)], [Niet aangesloten], [Alarmuitgang niet gebruikt.],
-[R1 (4,7 kΩ)], [Tussen 3V3 en SDA], [Pull-up voor de datalijn.],
-[R2 (4,7 kΩ)], [Tussen 3V3 en SCL], [Pull-up voor de kloklijn.],
-[C1 (100 nF)], [Tussen J1-1 (VDD) en GND], [Ontkoppeling van de DAC-voeding.],
-[C2 (100 nF)], [Tussen J2-8 (VCC) en GND], [Ontkoppeling van de INA226-voeding.],
-[Computer USB], [USB-aansluiting Pico], [Voeding en uitwisseling van opdrachten en meetwaarden.],
-)
+  set text(size: 9pt)
+  set par(leading: 0.55em)
+  bijlagetabel(
+    columns: (1.05fr, 1.15fr, 1.35fr),
+    table.header([*Van / aansluiting*], [*Naar / aansluiting*], [*Functie*]),
+    [Pico pin 36 (3V3)], [J1-1 (VDD), J2-8 (VCC)], [Voeding van beide modules: 3,3 V.],
+    [Pico GND (bijv. pin 38)], [J1-2, J1-5, J2-7, Q1-3 en PV−], [Gemeenschappelijke massa; J1-5 is A0.],
+    [Pico pin 26 (GPIO20)], [J1-4 (SDA), J2-6 (SDA)], [I²C-data; GPIO20 is niet fysieke pin 20.],
+    [Pico pin 27 (GPIO21)], [J1-3 (SCL), J2-5 (SCL)], [I²C-klok.],
+    [J1-6 (DAC OUT)], [Q1 pin 1 (gate)], [Analoge stuurspanning voor de belasting.],
+    [PV+ (zonnecel)], [J2-1 (IN+) en J2-3 (VBS)], [Positieve stroomingang en busspanningsmeting.],
+    [J2-2 (IN−)], [Q1 pin 2 (drain)], [Stroompad na de shunt op de module.],
+    [Q1 pin 3 (source)], [GND / PV−], [Retour van de belastingsstroom.],
+    [J2-4 (ALE / ALERT)], [Niet aangesloten], [Alarmuitgang niet gebruikt.],
+    [R1 (4,7 kΩ)], [Tussen 3V3 en SDA], [Pull-up voor de datalijn.],
+    [R2 (4,7 kΩ)], [Tussen 3V3 en SCL], [Pull-up voor de kloklijn.],
+    [C1 (100 nF)], [Tussen J1-1 (VDD) en GND], [Ontkoppeling van de DAC-voeding.],
+    [C2 (100 nF)], [Tussen J2-8 (VCC) en GND], [Ontkoppeling van de INA226-voeding.],
+    [Computer USB], [USB-aansluiting Pico], [Voeding en uitwisseling van opdrachten en meetwaarden.],
+  )
 }
 
 VBS is de moduleaansluiting voor VBUS. De tabel volgt de verbinding met IN+ aan PV+. Controleer deze verbinding op de gebruikte module; alleen dan geldt zonnecelspanning = gemeten busspanning. Bij Q1 gelden gate = 1, drain = 2 en source = 3; controleer de montagerichting met de datasheet.
 
 #pagebreak(weak: true)
-#heading(level: 1, numbering: none)[Bijlage B — Materialenlijst]
+#heading(level: 1, numbering: none)[Bijlage B — Materialenlijst] <zonnecel-materialen>
 
-Benodigdheden per meetopstelling. Bij een reeds bestukte PCB zijn de Pico, modules en losse printonderdelen inbegrepen; deze worden niet dubbel uitgedeeld. Gebruik de door de begeleider vrijgegeven stroom- en vermogensgrenzen.
+Benodigdheden per opstelling. De elektronische belasting en meetmodule zijn al op de print gemonteerd.
 
-#{
-set text(size: 9pt)
-set par(leading: 0.55em)
-table(
-columns: (0.5fr, 1.6fr, 2fr),
-inset: 5pt,
-stroke: 0.4pt + luma(180),
-fill: (x, y) => if y == 0 { luma(235) } else { none },
-table.header([*Aantal*], [*Materiaal*], [*Toepassing*]),
-[1], [Zonnecel of zonnecelmodule], [Met aansluitdraden naar PV+ en PV−.],
-[1], [Lamp met voeding en houder], [Voor een vaste, zo homogeen mogelijke belichting.],
-[1], [Zonnecel-PCB volgens PCB_schema_V1], [Bestukte print met de hieronder genoemde onderdelen.],
-[1], [Raspberry Pi Pico], [Met passende headers en meetfirmware.],
-[1], [MCP4725 DAC-module], [12-bit DAC op connector J1.],
-[1], [INA226-meetmodule met shunt], [Op J2; noteer de werkelijke shuntwaarde voor de kalibratie.],
-[1], [IRLZ44N MOSFET (Q1)], [Met koeling passend bij de vrijgegeven dissipatie.],
-[2], [Weerstand 4,7 kΩ], [R1 en R2: I²C-pull-ups.],
-[2], [Condensator 100 nF], [C1 en C2: voedingsontkoppeling.],
-[1 set], [Headers, aansluitklemmen en bedrading], [Voor de modules en de zonnecelaansluiting.],
-[1], [Computer met meet- en analysesoftware], [Voor instellen, opslaan en verwerken van de meetreeks.],
-[1], [USB-datakabel voor de Pico], [Een kabel die ook data overdraagt.],
-[1], [Multimeter], [Voor controle van verbindingen en spanning.],
-[1 set], [Houders en liniaal of meetlint], [Voor vaste afstand en stand van lamp en zonnecel.],
-[Optioneel], [Gekalibreerde instralingsmeter], [Nodig voor rendement uit instraling in W/m² en celoppervlak.],
+#bijlagetabel(
+  columns: (auto, 1fr),
+  table.header([*Aantal*], [*Materiaal*]),
+  [1], [Zonnecel of zonnecelmodule met aansluitdraden],
+  [1], [Lamp met voeding en houder],
+  [1 set], [Instelbare belasting en meters voor de handmatige I-V-meting],
+  [1], [Bestukte zonnecelprint met Raspberry Pi Pico, MCP4725, INA226 met shunt en IRLZ44N],
+  [1], [USB-datakabel voor de Pico],
+  [1], [Computer met Thonny en Python voor de analyse],
+  [1 set], [Houders en liniaal of meetlint],
+  [Optioneel], [Gekalibreerde instralingsmeter voor de rendementsbepaling],
 )
-}
 
 #pagebreak(weak: true)
-#heading(level: 1, numbering: none)[Bijlage C — Versimpelde schakelingen]
+#heading(level: 1, numbering: none)[Bijlage C — Versimpelde schakelingen] <zonnecel-schemas>
 
 #figure(
   [#include "Figuren/Zonnecel_mosfet3.typ"],
@@ -321,6 +418,78 @@ table.header([*Aantal*], [*Materiaal*], [*Toepassing*]),
 //   caption: [Schakeling voor het meten van de stroom-spanningskarakteristiek van een zonnepaneel. De Raspberry Pi Pico regelt via de MCP4725-DAC en MOSFET de belasting, terwijl de INA226 de stroomsterkte en spanning meet. Pull-upweerstanden zorgen voor een betrouwbare I²C-communicatie en ontkoppelcondensatoren stabiliseren de voedingsspanning.],
 // ) <zonnecel--fig:pcb>
 
+#figure(
+  image("Figuren/PCB_schema_V1.png", width: 100%),
+  caption: [PCB_schema_V1: Raspberry Pi Pico, DAC op J1, INA226-module op J2, IRLZ44N-belasting. De overige meetkanalen worden hier niet gebruikt. De interne schakelingen van de modules zijn niet getekend.],
+) <zonnecel--fig:pcb-overzicht>
+
+
+#pagebreak(weak: true)
+
+#heading(level: 1, numbering: none)[Bijlage D — Meetbestanden inlezen met Python] <zonnecel-csv>
+
+#heading(level: 2, numbering: none)[Lees één meetreeks in]
+
+Bekijk de kopregel en één meetregel naast elkaar. In de kopregel zie je welk teken de kolomnamen scheidt (`delimiter`). In de meetregel zie je welk teken binnen een getal de decimalen aangeeft (`decimal`). Hieronder staan dezelfde spanning en stroom in twee gangbare formaten. Alleen de twee relevante kolommen zijn afgebeeld.
+
+#bijlagetabel(
+  columns: (1fr, 1fr, 2fr),
+  table.header([*Kopregel*], [*Meetregel*], [*Instellingen voor pandas*]),
+  [`U_V,I_mA`], [`0.52,12.4`], [`delimiter=",", decimal="."`],
+  [`U_V;I_mA`], [`0,52;12,4`], [`delimiter=";", decimal=","`],
+)
+
+De Pico schrijft het eerste formaat. Gebruik hieronder de naam van je eigen meetbestand. Elke rij van de ingelezen tabel hoort bij één werkpunt.
+
+#jupytercode([Python — Controleer de indeling])[
+  ```python
+  import pandas as pd
+
+  meting = pd.read_csv("zonnecel.csv", delimiter=",", decimal=".")
+  print(meting.head(3))
+  print(meting.dtypes)
+  ```
+]
+
+#heading(level: 2, numbering: none)[Header en footer]
+
+- *Header.* Pandas leest de eerste regel als kolomnamen. Zonder kopregel gebruik je bijvoorbeeld `header=None, names=["U_V", "I_mA"]`.
+- *Footer.* Met `skipfooter=1` sla je één afsluitregel over. Gebruik daarbij `engine="python"`.
+
+#jupytercode([Python — Twee regels vóór de kopregel en één voetregel overslaan])[
+  ```python
+  instrument = pd.read_csv("instrument.csv", delimiter=";", decimal=",",
+                           skiprows=2, skipfooter=1, engine="python")
+  ```
+]
+
+Twee opties die bij meetdata vaak van pas komen: met `usecols=["U_V", "I_mA"]` lees je alleen de gevraagde kolommen in. Gebruikt het instrument `---` voor een ontbrekende waarde, geef dan `na_values=["---"]` mee. Met `meting.isna().sum()` tel je daarna de ontbrekende waarden per kolom.
+
+#pagebreak(weak: true)
+
+#heading(level: 2, numbering: none)[Meerdere bestanden vinden met glob.glob]
+
+Stel dat de map `metingen` drie bestanden bevat: `serie_1.csv`, `serie_12.csv` en `parallel_1.csv`. Met een zoekpatroon kies je welke bestanden je wilt analyseren. Binnen een bestandsnaam staat `*` voor nul of meer tekens. Elk `?` staat voor precies één teken, bijvoorbeeld een cijfer of een letter.
+
+#bijlagetabel(columns: (1fr, 2fr),
+  table.header([*Patroon in de map metingen*], [*Geselecteerde bestanden*]),
+  [`*.csv`], [Alle drie de bestanden],
+  [`serie_*.csv`], [`serie_1.csv` en `serie_12.csv`],
+  [`serie_?.csv`], [`serie_1.csv`],
+  [`serie_??.csv`], [`serie_12.csv`],
+)
+
+In Python zet je de mapnaam vóór het patroon. Onderstaand voorbeeld selecteert de twee seriemetingen. Controleer het aantal en de bestandsnamen voordat je ze inleest met `pd.read_csv`.
+
+#jupytercode([Python — CSV-bestanden in de map metingen vinden])[
+  ```python
+  import glob
+
+  bestanden = sorted(glob.glob("metingen/serie_*.csv"))
+  print(len(bestanden), "bestanden gevonden")
+  print(bestanden[:3])
+  ```
+]
 
 #pagebreak(weak: true)
 
@@ -333,3 +502,37 @@ table.header([*Aantal*], [*Materiaal*], [*Toepassing*]),
 
 - #link("https://www.infineon.com/technology/mosfets")[Infineon: werking van MOSFETs]: gatebesturing en werkgebieden.
 - #link("https://www.nexperia.com/applications/interactive-app-notes/IAN50006_Power_MOSFETs_in_linear_mode")[Nexperia: MOSFETs als elektronische belasting]: verzadigingsgebied en dissipatie.
+
+#pagebreak(weak: true)
+
+#heading(level: 1, numbering: none)[Bijlage E — Classes en methoden in Python] <zonnecel-classes>
+
+Met `class` definieer je een eigen type. Een vector in het vlak heeft twee componenten, $x$ en $y$. De class `vector` bewaart die componenten en heeft een *methode* om de lengte van de vector te berekenen. Een methode is een functie die binnen de class is gedefinieerd.
+
+#jupytercode([Python — Een vector definiëren])[
+  ```python
+  from math import sqrt
+
+  class vector:
+      def __init__(self, x, y):
+          self.x = x
+          self.y = y
+
+      def lengte(self):
+          return sqrt(self.x ** 2 + self.y ** 2)
+  ```
+]
+
+*Een object aanmaken.* Met `v = vector(3, 4)` maak je een vector. Python roept automatisch `__init__` aan met het nieuwe object als `self`, met 3 als `x` en met 4 als `y`. De regel `self.x = x` bewaart de eerste component in het object. Zo’n opgeslagen waarde heet een *attribuut*. Na het aanmaken kun je beide componenten opvragen als `v.x` en `v.y`.
+
+#jupytercode([Python — De lengte opvragen])[
+  ```python
+  v = vector(3, 4)
+  w = vector(0, 2)
+  print(v.x)         # 3
+  print(v.lengte())  # 5.0
+  print(w.lengte())  # 2.0
+  ```
+]
+
+*Een methode aanroepen.* Bij `v.lengte()` geeft Python het object vóór de punt door als `self`. Daarom blijven de haakjes bij deze aanroep leeg. De methode gebruikt de componenten van `v` en geeft met `return` de lengte terug. Bij `w.lengte()` voert Python dezelfde methode uit met de componenten van `w`.

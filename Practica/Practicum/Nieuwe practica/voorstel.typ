@@ -18,6 +18,20 @@ Als prijsankers dienen een laboratoriumvacuümpomp en een digitale oscilloscoop 
 
 #outline(title: [Inhoud])
 
+== Uitgewerkte practica Meet- en Regeltechniek
+
+Deze drie practica zijn uitgewerkt voor het tweede jaar Technische Natuurkunde. Per practicum is 4 uur en 20 minuten voorzien voor uitvoering en eerste verwerking. De docentenversies bevatten uitwerkingen, voorbeeldresultaten en controles vóór ingebruikname.
+
+#table(
+  columns: (1fr, 1.35fr),
+  table.header([Practicum], [Studentenhandleiding en docentuitwerking]),
+  [Elektromechanische besturing en waterniveauregeling], [`Waterniveauregeling_relais.typ` \ `Waterniveauregeling_relais_docent.typ`],
+  [Analoge elektronica en hardwarematige regeltechniek], [`Analoge_elektronica.typ` \ `Analoge_elektronica_docent.typ`],
+  [Industriële besturing en PLC-programmering], [`PLC_besturing.typ` \ `PLC_besturing_docent.typ`],
+)
+
+In het eerste en derde practicum gebruik je dezelfde watertank, vier vlotters en twee afvoerpompen. In het tweede practicum vervangt een generatorspanning het niveausignaal. De Schmitt-trigger, het relais en het PLC-geheugen bewaren elk de schakeltoestand tussen twee drempels. De gebruikte elektronica, I/O-aansluitingen en hydraulische debieten worden per werkplek vastgesteld.
+
 #praktikumtitle[Optische Fourier-imaging]
 
 #heading(level: 2)[Theorie stap voor stap]
