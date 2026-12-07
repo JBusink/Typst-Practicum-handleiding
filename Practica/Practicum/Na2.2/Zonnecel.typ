@@ -43,7 +43,7 @@ Zonnecellen spelen een steeds belangrijkere rol in de energietransitie, doordat 
 
 #voorbereiding(title: [Voorbereidingsopdracht 1])[
   + Bekijk de volgende voorbereidingsfilmpjes (#link("https://www.youtube.com/watch?v=xKxrkht7CpY")[video 1], #link("https://www.youtube.com/watch?v=4BX2mEQf09c&t=162s")[video 2] en #link("https://www.youtube.com/watch?v=IkVLQALtdQw")[video 3]).
-  + Maak de opdracht *classes.pfd* vanuit de DLO en voeg deze toe aan je labjournaal. Zorg ervoor dat je de code ook op je laptop hebt staan, dit wordt gecontroleerd.
+  + Maak de opdracht classes.pfd vanuit de DLO en voeg deze toe aan je labjournaal. Zorg ervoor dat je de code ook op je laptop hebt staan, dit wordt gecontroleerd.
 
   + Maak een meetplan voor bepalen van het vermogen van een zonnecel. #footnote[Zie Brightspace voor een korte uitleg over een meetplan.]. Formuleer het hoofddoel/onderzoeksvraag, geef een theoretische verwachting en maak een meetstrategie.
 
@@ -331,7 +331,7 @@ De opstelling is al opgebouwd. De schakelschema’s in #link(<zonnecel-schemas>)
 #afronding(title: [Afronding])[
   + Zet de gevonden figuren in je digitaal labjournaal en maak een duidelijk onderschrift waarin je uitlegt wat de figuren laten zien.
 
-  + Vul de #strong[Resultaat- en Discussie]-sectie aan in je labjournaal. Hierin moet de uiteindelijke waarde van jouw experiment (met onzekerheid) staan en een korte discussie of deze waarde #strong[realistisch] en #strong[betrouwbaar] is.
+  + Vul de #strong[Resultaat- en Discussie]-sectie aan in je labjournaal. Hierin moet de uiteindelijke waarde van jouw experiment (met onzekerheid) staan en een korte discussie of deze waarde realistisch en betrouwbaar is.
 
 ]
 
