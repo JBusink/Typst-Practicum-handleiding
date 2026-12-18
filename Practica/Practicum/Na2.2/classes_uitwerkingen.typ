@@ -1,140 +1,76 @@
-#import "../../styl.typ": *
-#show: stijl.with(titel: "Classes — Uitwerkingen", kop: "Technische Natuurkunde — Na2.2")
-#praktikumtitle[Classes en methoden — Uitwerkingen]
+#import "../../Template_wis.typ": documentstijl, maak-opgaven, notebookcel
 
-Elke uitwerking is een zelfstandig Python-programma. Voer de twee codeblokken per opdracht op volgorde uit in hetzelfde bestand.
+#let modus = sys.inputs.at("modus", default: "uitwerkingen")
+#let (opgave, uitwerking) = maak-opgaven(modus: modus)
+#show: documentstijl.with(
+  titel: "Classes en methoden in Python" + if modus == "uitwerkingen" { " — Uitwerkingen" } else { "" },
+  vak: "Technische Natuurkunde — Na2.2",
+)
 
-#heading(level: 1, numbering: none)[Opdracht 1 — Maak twee vectoren]
-
-De lengtes zijn $sqrt(3^2 + 4^2) = 5$ en $sqrt(0^2 + 2^2) = 2$.
-
-#jupytercodesolutions([De class])[
-```python
-from math import sqrt
-
-class vector:
-    def __init__(self, x, y):
-        self.x = x
-        self.y = y
-
-    def lengte(self):
-        return sqrt(self.x ** 2 + self.y ** 2)
-```
+#if modus != "opgaven" [
+  Voer `oefening_classes.py` uit in Thonny of kopieer per opdracht het volledige Python-blok naar een nieuw bestand. Voor opdracht 3 heb je NumPy nodig.
 ]
 
-#jupytercodesolutions([Testaanroepen])[
-```python
-v = vector(3, 4)
-w = vector(0, 2)
-print(v.lengte(), w.lengte())
+// Elk # %%-blok bevat een titel, de volledige class en de testaanroepen.
+#let blokken = read("oefening_classes.py").replace("\r\n", "\n").split("# %% ").slice(1)
 
-v.x = 0  # Bij v.lengte() is self het object v. w heeft eigen componenten.
-print(v.lengte(), w.lengte())
-```
+#let opdracht(nummer, vraag, uitleg, uitvoer) = {
+  let regels = blokken.at(nummer - 1).trim().split("\n")
+  let code = regels.slice(1).join("\n").replace("\n\n\n", "\n\n")
+  let titel = regels.first()
+  if nummer > 1 and modus != "opgaven" { pagebreak(weak: true) }
+  opgave(vraag, titel: titel)
+  uitwerking(uitleg, titel: titel)
+  if modus != "opgaven" {
+    notebookcel(nummer, [oefening_classes.py — #titel], [
+      #set par(leading: 0.33em)
+      #show raw: set text(size: if modus == "beide" { 9pt } else { 10pt })
+      #raw(code, lang: "python", block: true)
+    ], uitvoer)
+  }
+}
+
+#opdracht(1)[
+  Maak `v = vector(3, 4)` en `w = vector(0, 2)`. Bepaal beide lengtes vóór en na `v.x = 0`.
+][
+  De stelling van Pythagoras geeft de lengtes van de twee vectoren.
+  $ norm(v) = sqrt(3^2 + 4^2) = 5 quad "en" quad norm(w) = sqrt(0^2 + 2^2) = 2. $
+
+  Na `v.x = 0` wijst $v$ recht omhoog en is de lengte $sqrt(0^2 + 4^2) = 4$.
+  Bij `w.lengte()` verwijst `self` naar `w`. De componenten van `w` zijn nog steeds 0 en 2.
+][
+  ```
+  5.0 2.0
+  4.0 2.0
+  ```
 ]
 
-*Verwachte uitvoer*
+#opdracht(2)[
+  Schrijf de methode `schaal`. Schaal een nieuwe vector $(3, 4)$ eerst met 2 en daarna met 0,5.
+][
+  Begin met een nieuwe vector $(3, 4)$. De methode `schaal` slaat beide producten direct in de vector op. Bij de tweede aanroep werk je dus verder met $(6, 8)$.
+  $ (3, 4) times 2 = (6, 8) quad "en" quad (6, 8) times 0.5 = (3, 4). $
 
-```
-5.0 2.0
-4.0 2.0
-```
-
-#pagebreak(weak: true)
-
-#heading(level: 1, numbering: none)[Opdracht 2 — Schaal een vector]
-
-Bij verdubbelen worden de componenten 6 en 8. Halveren brengt de vector terug naar (3, 4), met lengte 5.
-
-#jupytercodesolutions([De class])[
-```python
-from math import sqrt
-
-class vector:
-    def __init__(self, x, y):
-        self.x = x
-        self.y = y
-
-    def lengte(self):
-        return sqrt(self.x ** 2 + self.y ** 2)
-
-    def schaal(self, factor):
-        self.x *= factor
-        self.y *= factor
-```
+  De lengte verdubbelt van 5 naar 10 en wordt daarna weer 5. Omdat `0.5` een kommagetal is, toont Python de componenten na het halveren als `3.0` en `4.0`.
+][
+  ```
+  6 8 10.0
+  3.0 4.0 5.0
+  ```
 ]
 
-#jupytercodesolutions([Testaanroepen])[
-```python
-v = vector(3, 4)
-v.schaal(2)
-print(v.x, v.y, v.lengte())
+#opdracht(3)[
+  Bereken de hoek van $(1, 0)$ met $(1, 1)$, $(0, 2)$ en $(-1, 0)$. Test ook de nulvector.
+][
+  Bij `v.hoek(w)` is `self` de vector `v` en `andere` de vector `w`. Voor $(1, 0)$ en $(1, 1)$ geldt
+  $ cos(theta) = (1 dot 1 + 0 dot 1) / (1 dot sqrt(2)) = 1 / sqrt(2), quad theta = 45 degree. $
 
-v.schaal(0.5)  # self verwijst naar v en factor is 0.5.
-print(v.x, v.y, v.lengte())
-```
+  Begrens de cosinus tot $[-1, 1]$ om afrondingsfouten op te vangen. `acos` geeft radialen en `degrees` zet ze om naar graden. De andere vectoren staan loodrecht op $v$ (90°) of wijzen de andere kant op (180°). Bij een nulvector voorkomt `ValueError` een deling door nul.
+][
+  ```
+  45.0
+  90.0
+  180.0
+  Een nulvector heeft geen richting
+  ```
 ]
-
-*Verwachte uitvoer*
-
-```
-6 8 10.0
-3.0 4.0 5.0
-```
-
-#pagebreak(weak: true)
-
-#heading(level: 1, numbering: none)[Opdracht 3 — Bepaal de hoek tussen twee vectoren]
-
-De methode deelt het inproduct door het product van de lengtes. Begrenzen houdt de cosinus ook bij afrondingsfouten binnen het bereik van `acos`.
-
-#jupytercodesolutions([De class])[
-```python
-from math import acos, degrees, sqrt
-
-class vector:
-    def __init__(self, x, y):
-        self.x = x
-        self.y = y
-
-    def lengte(self):
-        return sqrt(self.x ** 2 + self.y ** 2)
-
-    def schaal(self, factor):
-        self.x *= factor
-        self.y *= factor
-
-    def hoek(self, andere):
-        lengte_v = self.lengte()
-        lengte_w = andere.lengte()
-        if lengte_v == 0 or lengte_w == 0:
-            raise ValueError("Een nulvector heeft geen richting")
-
-        inproduct = self.x * andere.x + self.y * andere.y
-        cosinus = inproduct / (lengte_v * lengte_w)
-        cosinus = max(-1, min(1, cosinus))
-        return degrees(acos(cosinus))
-```
-]
-
-#jupytercodesolutions([Testaanroepen])[
-```python
-v = vector(1, 0)
-for w in (vector(1, 1), vector(0, 2), vector(-1, 0)):
-    print(round(v.hoek(w), 1))
-
-try:
-    v.hoek(vector(0, 0))
-except ValueError as fout:
-    print(fout)
-```
-]
-
-*Verwachte uitvoer*
-
-```
-45.0
-90.0
-180.0
-Een nulvector heeft geen richting
-```

@@ -1,5 +1,6 @@
 class INA226:
 
+    # Het adres kan per module verschillen. Geef het gescande adres mee in main.py.
     def __init__(self, i2c, adres=0x40, r_shunt=0.115):
         self.i2c = i2c
         self.adres = adres

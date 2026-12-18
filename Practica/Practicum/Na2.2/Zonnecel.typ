@@ -41,19 +41,6 @@ Zonnecellen vormen een belangrijk toepassingsgebied binnen de technische natuurk
 
 Zonnecellen spelen een steeds belangrijkere rol in de energietransitie, doordat zij zonlicht direct omzetten in elektrische energie zonder CO#sub[2]-uitstoot. Binnen de technische natuurkunde vormt het begrijpen van de werking, het rendement en het systeemgedrag van zonnecellen een essentieel onderdeel van duurzame technologieontwikkeling. De prestatie van een zonnecel hangt af van factoren zoals de bandkloof, de intensiteit van het licht en interne verliezen, en kan experimenteel worden onderzocht door spanning en stroom te meten bij verschillende belastingen.
 
-#voorbereiding(title: [Voorbereidingsopdracht 1])[
-  + Bekijk de volgende voorbereidingsfilmpjes (#link("https://www.youtube.com/watch?v=xKxrkht7CpY")[video 1], #link("https://www.youtube.com/watch?v=4BX2mEQf09c&t=162s")[video 2] en #link("https://www.youtube.com/watch?v=IkVLQALtdQw")[video 3]).
-  + Maak de opdracht classes.pfd vanuit de DLO en voeg deze toe aan je labjournaal. Zorg ervoor dat je de code ook op je laptop hebt staan, dit wordt gecontroleerd.
-
-  + Maak een meetplan voor bepalen van het vermogen van een zonnecel. #footnote[Zie Brightspace voor een korte uitleg over een meetplan.]. Formuleer het hoofddoel/onderzoeksvraag, geef een theoretische verwachting en maak een meetstrategie.
-
-  + Maak een duidelijke opstelling voor het doormeten van een zonnecel.
-
-  + Bedenk alvast wat je zou willen onderzoeken aan zonnecellen in serie of parallel.
-
-]
-
-#pagebreak(weak: true)
 
 #heading(level: 1, numbering: none)[Theorie]
 
@@ -107,6 +94,22 @@ De #emph[fill factor] (FF) karakteriseert de vorm van de I-V-curve. Het product 
 
 Het rendement vergelijkt het maximale elektrische vermogen met het optische vermogen dat op het actieve celoppervlak valt, $P_(upright(i n))$. Het rendement volgt uit #math.equation(block: true, numbering: "(1)", $eta = P_(upright(m p p)) / P_(upright(i n)) times 100 % .$)
 
+
+#voorbereiding(title: [Voorbereiding])[
+  + Bekijk de volgende voorbereidingsfilmpjes (#link("https://www.youtube.com/watch?v=xKxrkht7CpY")[video 1], #link("https://www.youtube.com/watch?v=4BX2mEQf09c&t=162s")[video 2] en #link("https://www.youtube.com/watch?v=IkVLQALtdQw")[video 3]).
+  + Download #link("https://thonny.org/")[#underline[Thonny]] voor je besturingssysteem en installeer het programma op je laptop.
+  + Open de #link("https://github.com/HvA-TN/Practica/tree/main/leerjaar_2/practicum2_2")[#underline[GitHub-map van practicum 2.2]] en clone/download de Python-bestanden.
+  + Maak de opdracht `classes.pdf` uit de DLO en voeg je uitwerking toe aan je labjournaal. Zorg dat je de code op je laptop hebt staan. De docent controleert dit.
+
+  + Maak een meetplan voor bepalen van het vermogen van een zonnecel. #footnote[Zie Brightspace voor een korte uitleg over een meetplan.]. Formuleer het hoofddoel/onderzoeksvraag, geef een theoretische verwachting en maak een meetstrategie.
+
+  + Maak een duidelijke opstelling voor het doormeten van een zonnecel.
+
+  + Bedenk alvast wat je zou willen onderzoeken aan zonnecellen in serie of parallel.
+
+]
+
+#pagebreak(weak: true)
 #heading(level: 1, numbering: none)[Practicum I: handmatige meting]
 
 De materialen voor beide meetopstellingen staan in #link(<zonnecel-materialen>)[bijlage B].
@@ -205,7 +208,7 @@ De printplaat (PCB) verbindt de onderdelen volgens @zonnecel--fig:pcb. De Pico l
 
 #heading(level: 2, numbering: none)[Van één werkpunt naar een meetreeks]
 
-Voor het eerste werkpunt zet de software de DAC op nul. De DAC kan bij inschakelen een opgeslagen instelling herstellen. Daarom hoort de controle van de startspanning vóór het aansluiten van de cel. Bij iedere volgende stap stelt de Pico de nieuwe DAC-code in. Eerst stabiliseert het werkpunt, daarna is tijd nodig voor een volledige nieuwe meting van de INA226. Die tijd hangt af van de conversietijd en de ingestelde middeling. Pas dan horen de opgeslagen spanning en stroom bij de nieuwe code. Na afloop of bij afbreken gaat de DAC terug naar nul.
+Voor het eerste werkpunt zet de software de DAC op nul. De DAC kan bij inschakelen een opgeslagen instelling herstellen. Daarom voert de Pico bij de initialisatie `cel.reset()` uit. De melding in Thonny bevestigt dat het programma DAC-code 0 heeft verstuurd. Bij iedere volgende stap stelt de Pico de nieuwe DAC-code in. Eerst stabiliseert het werkpunt, daarna is tijd nodig voor een volledige nieuwe meting van de INA226. Die tijd hangt af van de conversietijd en de ingestelde middeling. Pas dan horen de opgeslagen spanning en stroom bij de nieuwe code. Na afloop of bij afbreken gaat de DAC terug naar nul.
 
 De opeenvolgende meetparen vormen de I-V-curve. Bij de hoogste toegestane code kunnen de MOSFET, shunt en bedrading nog een merkbare spanningsval veroorzaken. De maximale gatespanning is hier circa 3,3 V, zodat de resterende klemspanning bepaalt hoe dicht het laatste werkpunt bij kortsluiting ligt. De vrijgegeven meetgrenzen houden onder meer rekening met het shuntmeetbereik (circa ±81,92 mV), de koeling en de toegestane combinatie van spanning en stroom door de MOSFET bij continue belasting. Het vermogen dat Q1 daarbij in warmte omzet is $P_"Q1" = U_"DS" I$.
 
@@ -214,72 +217,49 @@ De opeenvolgende meetparen vormen de I-V-curve. Bij de hoogste toegestane code k
 #heading(level: 1, numbering: none)[Practicum II: Automatisering van de meting]
 
 
-De opstelling is al opgebouwd. De schakelschema’s in #link(<zonnecel-schemas>)[bijlage C] laten zien hoe de belasting en de meetmodule zijn aangesloten. Ook de software is verdeeld in onderdelen met elk een eigen taak. Een *module* is hier een Python-bestand waarvan je code kunt gebruiken via een `import`. De modules `mcp4725.py` en `ina226.py` regelen het contact met respectievelijk de DAC en de sensor. De module `zonnecel.py` combineert beide om één werkpunt te meten. De module `datalogger.py` schrijft de resultaten naar een CSV-bestand. Voor een voorbeeld van een class en het aanroepen van een methode, zie #link(<zonnecel-classes>)[bijlage E]. In je eigen `main.py` bepaal je de volgorde: welke werkpunten je meet, wat je toont en wat je bewaart.
+De schakelschema’s in #link(<zonnecel-schemas>)[bijlage C] laten zien hoe de belasting en de meetmodule zijn aangesloten. De software bestaat uit vier modules die je vanuit je eigen `main.py` gebruikt. Een module is een Python-bestand dat je met `import` in je programma laadt.
+
+De modules `mcp4725.py` en `ina226.py` sturen de DAC aan en lezen de sensor uit. Met `zonnecel.py` meet je één werkpunt en met `datalogger.py` schrijf je de resultaten naar een CSV-bestand. In `main.py` bepaal je de volgorde van de metingen. Zie #link(<zonnecel-classes>)[bijlage E] voor een voorbeeld van een class en een methode.
 
 #include "Figuren/zonnecel_software_architectuur.typ"
 
-
-#opdracht(title: [Opdracht 0 — Zet de modules op de Pico])[
-  + Plug de sensor bij uitgeschakelde voeding in. Verbind de Pico via USB met de computer. Kies in Thonny de interpreter *MicroPython (Raspberry Pi Pico)* en selecteer de poort van je Pico.
-  + Open het bestandsoverzicht via *Beeld → Bestanden*. Open op de computer de map `Raspberry Pi`. Selecteer uitsluitend `mcp4725.py`, `ina226.py`, `zonnecel.py` en `datalogger.py`. Upload deze vier bestanden via het contextmenu naar de hoofdmap van de Pico.
-  + Kies *Bestand → Nieuw* en sla het lege bestand via *Opslaan als → Raspberry Pi Pico* op als `main.py`, naast de vier modules. Controleer in het bestandsoverzicht van de Pico of je alle vijf bestanden ziet.
+#opdracht(title: [Opdracht 0 — Bereid de Pico voor])[
+  + Schakel de voeding uit en sluit de sensor aan. Laat de zonnecel losgekoppeld. Verbind de Pico via USB met de computer.
+  + Kies in Thonny de interpreter MicroPython (Raspberry Pi Pico) en selecteer de poort van je Pico. Stop een eventueel lopend programma.
+  + Open in Thonny Beeld → Bestanden. Selecteer in de map `Raspberry Pi` de vier modules `mcp4725.py`, `ina226.py`, `zonnecel.py` en `datalogger.py` én de scanner `i2c_scanner.py`. Klik met rechts en upload ze naar de hoofdmap van de Pico. Controleer of alle vijf bestanden daar staan. In opdracht 1 maak je zelf `main.py`.
 ]
 
-#opdracht(title: [Opdracht 1 — Initialisatie en eerste meting])[
-  + *Initialiseer de opstelling.* Zet het eerste codeblok in je lege `main.py` op de Pico. Controleer de voedingsspanning en de shuntwaarde voor jouw opstelling.
-  + *Meet één werkpunt.* Belicht de cel zoals bij de handmatige meting. Voeg het tweede codeblok onder de initialisatie toe en voer `main.py` opnieuw uit. Bij DAC-code nul is de cel vrijwel onbelast. Noteer de gemeten spanning en stroom bij verschillende DAC-waarden. De DAC-waarden lopen van 0 tot 4095.
+#pagebreak(weak: true)
+
+#opdracht(title: [Opdracht 1 — Controleer de I²C-adressen en meet het eerste werkpunt])[
+  + Open in Thonny `i2c_scanner.py` vanuit de hoofdmap van de Pico. Klik op de groene knop ‘Voer huidige script uit’. Noteer in de Shell de GPIO-nummers voor SDA en SCL en de twee I²C-adressen volgens #link(<zonnecel-scanner>)[bijlage F]. De adressen kunnen verschillen. Herhaal de scan bij een andere print of module. Ontbreekt een adres of is de uitkomst onduidelijk? Controleer dan eerst de aansluitingen met de docent.
+  + Kies Bestand → Nieuw en neem het eerste codeblok over. Vul `SDA_PIN`, `SCL_PIN`, `DAC_ADRES` en `INA_ADRES` in met de scanresultaten. Controleer de instellingen voor de voedingsspanning en de shuntwaarde. Sla het bestand op als `main.py` in de hoofdmap van de Pico.
+  + Open `main.py` en klik op de groene uitvoerknop. Vergelijk de adressen in de Shell met je scanresultaten. Ga verder als beide adressen overeenkomen en je de melding `Initialisatie voltooid. DAC-code: 0` ziet. Controleer bij een fout de vier instellingen uit stap 2.
+  + Koppel de USB-voeding los. Dek de zonnecel af en sluit de cel met de juiste polariteit aan. Verbind de Pico opnieuw via USB. Herhaal stap 3 voordat je de cel belicht.
+  + Voeg het tweede codeblok toe onder de initialisatie en sla `main.py` op. Belicht de cel zoals bij de handmatige meting. Klik op de groene uitvoerknop en noteer de spanning en stroom bij DAC-code 0. Herhaal dit voor enkele andere vrijgegeven waarden van `DAC_waarde`.
 ]
 
-#jupytercode([main.py — Initialisatie])[
-  ```python
-  from machine import Pin, SoftI2C
-  import time
-
-  from mcp4725 import ...
-  from ina226 import ...
-  from zonnecel import ...
-  from datalogger import ...
-
-  # Initialisatie hardware
-  i2c = SoftI2C(
-      sda=Pin(20),
-      scl=Pin(21),
-      freq=100_000
-  )
-
-  dac = MCP4725(i2c, voeding=3.0)
-  ina = INA226(i2c, r_shunt=0.115)
-  meettijd = 0.05
-
-  cel = Zonnecel(dac, ina,meettijd=meettijd)
-  cel.reset()
-  time.sleep(1)
-  ```
+// Toon alleen de initialisatie. De studenten schrijven zelf de meetlus.
+#import "zonnecel_code.typ": initialisatie, werkpunt
+#jupytercode([main.py — Initialisatie en adrescontrole])[
+  #set par(leading: 0.35em)
+  #raw(initialisatie, lang: "python", block: true)
 ]
 
 #jupytercode([main.py — Eén werkpunt bij DAC-code nul])[
-  ```python
-  DAC_waarde = 0
-  U_dac, U, I, P = cel.meet_werkpunt(DAC_waarde)
-  print("Klemspanning (V):", U)
-  print("Stroom (A):", I)
-  ```
+  #werkpunt
 ]
 
 #opdracht(title: [Opdracht 2 — Programmeer en bewaar de meetreeks])[
-  + *De meetlus.* Schrijf een `for`-loop voor het doen van een volledige U-I curve.  Zet de lus in een `try`-blok en roep in `finally` de methode `cel.reset()` aan. Zo keert de belasting ook bij afbreken terug naar nul.
-  + *De efficiente meetlus.* Omdat de `for-loop` veel overbodige metingen doet, gebruiken wij de `range` functie, vul deze in voor het juiste meetbereik.
-  + *Datalogger.* Maak vóór de lus een `DataLogger` met een eigen bestandsnaam en kolomnamen, zie codeblock. Start de logger vóór de eerste meting met `logger.start()`. Schrijf in elke stap de DAC-code en de vier waarden weg met `logger.log(...)`. Sluit het bestand in het `finally`-blok met `logger.stop()`.
-  + *Analyse.* Kopieer de CSV via het bestandsoverzicht van Thonny van de Pico naar je analysemap op de computer. Bekijk de kolomnamen en een gegevensregel en lees het bestand daar met pandas in. Zie #link(<zonnecel-csv>)[bijlage D] voor een voorbeeld.
+  + Vervang in `main.py` het blok voor één werkpunt door een `for`-lus voor de hele I-U-curve. Behoud de initialisatie. Zet de lus in een `try`-blok en roep in `finally` de methode `cel.reset()` aan. Zo keert de belasting ook bij afbreken terug naar nul.
+  + Gebruik `range` om de ondergrens, bovengrens en stapgrootte van de DAC-code te kiezen.
+  + Voeg bovenaan `from datalogger import DataLogger` toe. Maak vóór de lus een `DataLogger` met een eigen bestandsnaam en kolomnamen. Start de logger vóór de eerste meting met `logger.start()`. Schrijf in elke stap de DAC-code en de vier waarden weg met `logger.log(...)`. Sluit het bestand in het `finally`-blok met `logger.stop()`.
+  + Start `main.py` met de groene uitvoerknop. Download na de meting het CSV-bestand via Beeld → Bestanden naar je analysemap op de computer. Kies in Thonny de lokale Python-interpreter en lees het bestand in met pandas. Zie #link(<zonnecel-csv>)[bijlage D]. Kies voor de volgende meting weer MicroPython (Raspberry Pi Pico).
 ]
 
-#jupytercode([MicroPython — De (efficiente) meetlus])[
+#jupytercode([MicroPython — De meetlus])[
   ```python
-  BESTANDSNAAM = ...  # Kies een eigen naam voor het CSV-bestand.
-  logger = DataLogger(BESTANDSNAAM,["DAC", "U_DAC_V", "U_V", "I_mA", "P_W"])
-  logger.start()
-
-  stap_dac = ... 
+  stap_dac = ...
   ondergrens = ...
   bovengrens = ...
   try:
@@ -287,8 +267,7 @@ De opstelling is al opgebouwd. De schakelschema’s in #link(<zonnecel-schemas>)
           # Roep de meting aan.
           # Print de gemeten DAC-waarde, spanning en stroom.
   finally:
-      try:
-          cel.reset()
+      cel.reset()
   ```
 ]
 
@@ -303,7 +282,7 @@ De opstelling is al opgebouwd. De schakelschema’s in #link(<zonnecel-schemas>)
           # Roep de meting aan.
           # Print de gemeten DAC-waarde, spanning en stroom.
 
-          logger.log(waarde, U_dac, U, 1000 * I, P)  # I_mA
+          logger.log(waarde, U_dac, U, I, P / 1000)  # I in mA, P in W
   finally:
       try:
           cel.reset()
@@ -313,13 +292,14 @@ De opstelling is al opgebouwd. De schakelschema’s in #link(<zonnecel-schemas>)
 ]
 
 #opdracht(title: [Opdracht 3 — Herhaalmetingen en analyse van de zonnecel])[
-  + *Meet minstens drie reeksen.* Kies met een proefmeting minstens 50 verschillende werkpunten, met extra punten rond de knik. Gebruik daarna voor elke reeks dezelfde DAC-codes, volgorde en wachttijd. Houd de belichting gelijk en sla elke reeks apart op.
-  + *Bepaal de gemiddelde reeks en de meetonzekerheid.* Bereken voor elk meetpaar het vermogen $P = U I$ met de stroom in mili ampère. Groepeer de herhalingen per DAC-code. Bereken voor $U$, $I$ en $P$ telkens het gemiddelde, de standaardafwijking $s$ en de standaardfout van het gemiddelde $s / sqrt(n)$, met $n$ het aantal herhalingen. Geef aan welke onzekerheid je foutbalken weergeven. Bespreek ook één mogelijke systematische fout die door middelen blijft bestaan.
-  + *Maak de I-U-curve en pas een fit toe.* Zet de gemiddelde stroom uit tegen de gemiddelde spanning, met foutbalken. Fit het één-diodemodel $I(U) = I_"ph" - I_0 (exp(U/a) - 1)$ aan de gemiddelde reeks, bijvoorbeeld met `scipy.optimize.curve_fit`. Rapporteer de drie fitparameters met eenheden. Teken de fit als lijn en de handmatige meting uit practicum I als losse punten. Waar komen ze binnen de meetonzekerheid overeen?
-  + *Bepaal de eindpunten.* Bepaal de kortsluitstroom $I_"sc"$ bij $U = 0$ en de openklemspanning $U_"oc"$ bij $I = 0$. Markeer beide op de I-U-curve. Geef per waarde aan of je het eindpunt hebt gemeten of met de fit hebt geschat. Ligt het buiten het meetbereik, vermeld dan hoe ver je extrapoleert en hoe betrouwbaar die schatting is.
-  + *Maak de P-U-curve en bepaal het maximale vermogenspunt.* Zet het gemiddelde vermogen met foutbalken uit tegen de gemiddelde spanning. Teken ook $P(U) = U I_"fit"(U)$. Zoek het maximum van deze curve binnen het gemeten spanningsbereik en markeer het in de grafiek. Rapporteer $U_"mpp"$, $I_"mpp"$ en $P_"mpp"$ met eenheden. Vergelijk met het grootste gemiddelde vermogen uit de metingen.
+  + Meet minstens drie reeksen. Kies met een proefmeting minstens 50 verschillende werkpunten, met extra punten rond de knik. Gebruik daarna voor elke reeks dezelfde DAC-codes, volgorde en wachttijd. Houd de belichting gelijk en sla elke reeks apart op.
+  + Bepaal de gemiddelde reeks en de meetonzekerheid. Bereken voor elk meetpaar het vermogen $P = U I$ met de stroom in milliampère. Groepeer de herhalingen per DAC-code. Bereken voor $U$, $I$ en $P$ telkens het gemiddelde, de standaardafwijking $s$ en de standaardfout van het gemiddelde $s / sqrt(n)$, met $n$ het aantal herhalingen. Geef aan welke onzekerheid je foutbalken weergeven. Bespreek ook één mogelijke systematische fout die door middelen blijft bestaan.
+  + Maak de I-U-curve en pas een fit toe. Zet de gemiddelde stroom uit tegen de gemiddelde spanning, met foutbalken. Fit het één-diodemodel $I(U) = I_"ph" - I_0 (exp(U/a) - 1)$ aan de gemiddelde reeks, bijvoorbeeld met `scipy.optimize.curve_fit`. Rapporteer de drie fitparameters met eenheden. Teken de fit als lijn en de handmatige meting uit practicum I als losse punten. Waar komen ze binnen de meetonzekerheid overeen?
+  + Bepaal de kortsluitstroom $I_"sc"$ bij $U = 0$ en de openklemspanning $U_"oc"$ bij $I = 0$. Markeer beide op de I-U-curve. Geef per waarde aan of je het eindpunt hebt gemeten of met de fit hebt geschat. Ligt het buiten het meetbereik, vermeld dan hoe ver je extrapoleert en hoe betrouwbaar die schatting is.
+  + Maak de P-U-curve en bepaal het maximale vermogenspunt. Zet het gemiddelde vermogen met foutbalken uit tegen de gemiddelde spanning. Teken ook $P(U) = U I_"fit"(U)$. Zoek het maximum van deze curve binnen het gemeten spanningsbereik en markeer het in de grafiek. Rapporteer $U_"mpp"$, $I_"mpp"$ en $P_"mpp"$ met eenheden. Vergelijk met het grootste gemiddelde vermogen uit de metingen.
 ]
 
+#pagebreak(weak: true)
 #opdracht(title: [Eindopdracht — Zonnecellen in serie of parallel])[
   Onderzoek welk effect het heeft als je meerdere zonnecellen in serie of parallel schakelt. Kies zelf welke schakeling je onderzoekt of vergelijk beide.
 
@@ -331,7 +311,7 @@ De opstelling is al opgebouwd. De schakelschema’s in #link(<zonnecel-schemas>)
 #afronding(title: [Afronding])[
   + Zet de gevonden figuren in je digitaal labjournaal en maak een duidelijk onderschrift waarin je uitlegt wat de figuren laten zien.
 
-  + Vul de #strong[Resultaat- en Discussie]-sectie aan in je labjournaal. Hierin moet de uiteindelijke waarde van jouw experiment (met onzekerheid) staan en een korte discussie of deze waarde realistisch en betrouwbaar is.
+  + Vul de onderdelen Resultaten en Discussie aan in je labjournaal. Vermeld je eindresultaat met de onzekerheid en bespreek kort of de waarde realistisch en betrouwbaar is.
 
 ]
 
@@ -350,6 +330,8 @@ De opstelling is al opgebouwd. De schakelschema’s in #link(<zonnecel-schemas>)
 #heading(level: 1, numbering: none)[Bijlage A — Pinverbindingen] <zonnecel-pinnen>
 
 De nummers bij J1 en J2 zijn connectorpinnen uit PCB_schema_V1, niet de pinnummers van de losse IC’s. Controleer bij een andere module de opschriften en pinvolgorde. De Pico-kolom noemt de fysieke headerpin en waar nodig het GPIO-nummer.
+
+*Let op.* Deze tabel geldt voor PCB_schema_V1. Controleer de GPIO-nummers en de I²C-adressen van jouw opstelling met de scanner in #link(<zonnecel-scanner>)[bijlage F].
 
 #{
   set text(size: 9pt)
@@ -439,7 +421,7 @@ Bekijk de kopregel en één meetregel naast elkaar. In de kopregel zie je welk t
   [`U_V;I_mA`], [`0,52;12,4`], [`delimiter=";", decimal=","`],
 )
 
-De Pico schrijft het eerste formaat. Gebruik hieronder de naam van je eigen meetbestand. Elke rij van de ingelezen tabel hoort bij één werkpunt.
+De Pico schrijft het eerste formaat. Kies in Thonny de lokale Python-interpreter met pandas. Sla het analysescript op je computer op in dezelfde map als het CSV-bestand en vul hieronder je bestandsnaam in. Klik op de groene uitvoerknop en controleer de eerste drie regels in de Shell.
 
 #jupytercode([Python — Controleer de indeling])[
   ```python
@@ -536,3 +518,24 @@ Met `class` definieer je een eigen type. Een vector in het vlak heeft twee compo
 ]
 
 *Een methode aanroepen.* Bij `v.lengte()` geeft Python het object vóór de punt door als `self`. Daarom blijven de haakjes bij deze aanroep leeg. De methode gebruikt de componenten van `v` en geeft met `return` de lengte terug. Bij `w.lengte()` voert Python dezelfde methode uit met de componenten van `w`.
+
+#pagebreak(weak: true)
+#heading(level: 1, numbering: none)[Bijlage F — I²C-scanner voor de Raspberry Pi Pico] <zonnecel-scanner>
+
+Laat de zonnecel losgekoppeld en gebruik de print zonder extra randapparatuur. Open in Thonny via Beeld → Bestanden de scanner `i2c_scanner.py` op de Pico. Klik op de groene knop ‘Voer huidige script uit’ en bekijk de uitvoer in de Shell.
+
+#jupytercode([i2c_scanner.py — Zoek de bus, de pinnen en de aangesloten modules])[
+  #set par(leading: 0.29em)
+  #show raw: set text(size: 9pt)
+  #raw(read("Raspberry Pi/i2c_scanner.py").trim(), lang: "python", block: true)
+]
+
+*Voorbeeld.* De #link("https://docs.micropython.org/en/latest/library/machine.I2C.html")[scan] vindt op bus 0 twee adressen op hetzelfde pinpaar. Gebruik in `main.py` je eigen scanresultaat. `SoftI2C` heeft alleen GPIO-nummers nodig om de bus te kiezen.
+
+#bijlagetabel(columns: (1fr, 1fr, 1.5fr),
+  [Scanvoorbeeld], [Instelling in `main.py`], [Aansluiting of adresbereik],
+  [`SDA: Pin(20)`], [`SDA_PIN = 20`], [Datalijn],
+  [`SCL: Pin(21)`], [`SCL_PIN = 21`], [Kloklijn],
+  [`0x40`], [`INA_ADRES = 0x40`], [#link("https://www.ti.com/lit/ds/symlink/ina226.pdf")[INA226] (`0x40` t/m `0x4F`)],
+  [`0x60`], [`DAC_ADRES = 0x60`], [#link("https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP4725-Data-Sheet-20002039E.pdf")[MCP4725] (`0x60` t/m `0x67`)],
+)

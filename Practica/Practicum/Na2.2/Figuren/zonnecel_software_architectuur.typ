@@ -10,6 +10,7 @@
   let grijs = rgb("#64748B")
   let blauw = rgb("#2563EB")
   let groen = rgb("#16A34A")
+  let oranje = rgb("#B45309")
 
   // ==========================================
   // Generieke class-box
@@ -66,7 +67,7 @@
   // main.py -> Zonnecel en DataLogger
 
   line(
-    (6, 8.5),
+    (6, 8.3),
     (6, 8),
     stroke: 0.8pt,
   )
@@ -104,26 +105,34 @@
   )
 
   // ==========================================
-  // Hoofdprogramma
+  // De student voert de scanner apart uit en neemt de instellingen over.
   // ==========================================
 
-  rect(
-    (3.75, 8.5),
-    (8.25, 10),
-    radius: 0.12,
-    stroke: 0.8pt + grijs,
-    fill: grijs.lighten(94%),
-  )
+  let programma(y, naam, taak, kleur) = {
+    rect(
+      (2.4, y),
+      (9.6, y + 1.4),
+      radius: 0.12,
+      stroke: 0.8pt + kleur,
+      fill: kleur.lighten(94%),
+    )
+    content((6, y + 0.94), text(size: 12pt, weight: "bold", naam))
+    content((6, y + 0.4), text(size: 9pt, taak))
+  }
 
-  content(
-    (6, 9.5),
-    text(size: 12pt, weight: "bold")[main.py],
+  programma(10.55, "i2c_scanner.py", [I²C-scan vooraf in Thonny (bijlage F)], oranje)
+  line(
+    (6, 10.55),
+    (6, 9.7),
+    stroke: 0.9pt + oranje,
+    mark: (end: ">", fill: oranje),
   )
-
   content(
-    (6, 8.95),
-    text(size: 9pt)[Meetexperiment],
+    (6.25, 10.125),
+    anchor: "west",
+    text(size: 8.5pt, fill: oranje)[Neem SDA, SCL en beide adressen over],
   )
+  programma(8.3, "main.py", [Controleert beide adressen met `i2c.scan()`], grijs)
 
   // ==========================================
   // Zonnecel
@@ -216,7 +225,7 @@
 
   content(
     (9.5, 3.1),
-    text(size: 11pt, weight: "bold")[Data opslag],
+    text(size: 11pt, weight: "bold")[Dataopslag],
   )
 
   content(
@@ -232,7 +241,6 @@
 #figure(
   software-diagram,
   caption: [
-    Overzicht van de modulaire softwarearchitectuur
-    van de zonnecelopstelling.
+    Software van de zonnecelopstelling. De meting start pas als beide modules reageren.
   ],
 ) <fig:software-architectuur>

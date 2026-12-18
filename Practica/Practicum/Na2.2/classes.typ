@@ -27,7 +27,7 @@ Met `class` definieer je een eigen type. Een vector in het vlak heeft twee compo
 
 #opdracht(title: [Opdracht 1 — Maak twee vectoren])[
   + Zet de voorbeeldcode voor de class `vector` in `oefening_classes.py`. Zet daaronder, zonder inspringing, op twee aparte regels `v = vector(3, 4)` en `w = vector(0, 2)`.
-  + Bereken op papier de lengte van elke vector. Voeg `print(v.lengte(), w.lengte())` toe en voer je bestand uit met F5. Vergelijk je berekening met de uitvoer: `5.0 2.0`.
+  + Bereken op papier de lengte van elke vector. Voeg `print(v.lengte(), w.lengte())` toe en voer je bestand. Vergelijk je berekening met de uitvoer.
   + Voeg onder de printregel `v.x = 0` toe en print beide lengtes opnieuw. Je ziet nu `4.0 2.0`. Schrijf als commentaar bij deze regel op naar welk object `self` verwijst bij `v.lengte()` en waarom de lengte van `w` gelijk blijft.
 ]
 
@@ -41,7 +41,7 @@ Met `class` definieer je een eigen type. Een vector in het vlak heeft twee compo
   Leg de beginpunten van twee vectoren $v$ en $w$ op elkaar. De hoek $theta$ tussen de vectoren is de kleinste draaihoek van de ene richting naar de andere en ligt tussen 0° en 180°. Voor twee vectoren met een lengte groter dan nul volgt deze hoek uit het inproduct:
   $ cos(theta) = (v dot w) / (norm(v) norm(w)) = (v_x w_x + v_y w_y) / (norm(v) norm(w)). $
 
-  + Voeg bovenaan je bestand `acos` en `degrees` toe aan de import uit `math`. Schrijf in de class de methodekop `def hoek(self, andere):`. Bij de aanroep `v.hoek(w)` is `self` de vector `v` en is `andere` de vector `w`.
+  + Voeg bovenaan je bestand `acos` en `degrees` toe aan de import uit `numpy`. Schrijf in de class de methodekop `def hoek(self, andere):` bij de aanroep `v.hoek(w)` is `self` de vector `v` en is `andere` de vector `w`.
   + Bereken in de methode eerst beide lengtes met `self.lengte()` en `andere.lengte()`. Is een van beide nul, stop dan met `raise ValueError("Een nulvector heeft geen richting")`.
   + Bereken de teller uit de formule: vermenigvuldig de twee x-componenten, vermenigvuldig de twee y-componenten en tel de producten op. Deel de teller door het product van de lengtes. Bewaar de uitkomst als `cosinus`.
   + Begrens `cosinus` met `max(-1, min(1, cosinus))` om afrondingsfouten op te vangen. Gebruik de begrensde waarde in `acos`, zet de uitkomst met `degrees` om naar graden en geef het resultaat terug met `return`.
